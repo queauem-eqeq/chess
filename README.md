@@ -1,4 +1,4 @@
-# Échiquier — échecs en ligne
+# Échèquémat — échecs en ligne
 
 Site d'échecs inspiré de lichess, hébergé sur GitHub Pages, avec une base Supabase pour les comptes.
 

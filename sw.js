@@ -1,6 +1,6 @@
 // Service worker : permet l'installation et le lancement hors connexion
 // (parties contre l'ordinateur et sur le même écran).
-const CACHE = "echiquier-v3";
+const CACHE = "echequemat-v1";
 const CORE = [
   "./", "./index.html", "./manifest.webmanifest", "./css/app.css",
   "./js/app.js", "./js/config.js", "./js/ui.js", "./js/prefs.js", "./js/pieces.js", "./js/pieces-cburnett.js",

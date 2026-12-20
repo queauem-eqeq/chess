@@ -163,8 +163,8 @@ export async function render(root) {
     const box = $("#app");
     let h = `<h2 class="label">Application</h2><div class="app-box">`;
     if (isStandalone()) h += `<p class="muted small">L'application est installée sur cet appareil et s'ouvre en plein écran.</p>`;
-    else if (canInstall()) h += `<p class="muted small">Installez Échiquier comme une application : icône sur l'écran d'accueil, lancement en plein écran, sans barre du navigateur.</p><div class="row"><button class="btn accent" id="doInstall">Installer l'application</button></div>`;
-    else if (isIOS()) h += `<p class="muted small">Sur iPhone ou iPad, avec Safari :</p><ol><li>Touchez le bouton <b>Partager</b> (carré avec une flèche).</li><li>Choisissez <b>Sur l'écran d'accueil</b>, puis <b>Ajouter</b>.</li><li>Lancez Échiquier depuis son icône : il s'ouvre sans barre du navigateur.</li></ol>`;
+    else if (canInstall()) h += `<p class="muted small">Installez Échèquémat comme une application : icône sur l'écran d'accueil, lancement en plein écran, sans barre du navigateur.</p><div class="row"><button class="btn accent" id="doInstall">Installer l'application</button></div>`;
+    else if (isIOS()) h += `<p class="muted small">Sur iPhone ou iPad, avec Safari :</p><ol><li>Touchez le bouton <b>Partager</b> (carré avec une flèche).</li><li>Choisissez <b>Sur l'écran d'accueil</b>, puis <b>Ajouter</b>.</li><li>Lancez Échèquémat depuis son icône : il s'ouvre sans barre du navigateur.</li></ol>`;
     else h += `<p class="muted small">Pour installer l'application, ouvrez ce site dans Chrome ou Edge, puis menu ⋮ → <b>Installer l'application</b> (ou <b>Ajouter à l'écran d'accueil</b> sur Android).</p>`;
     if (fullscreenSupported() && !(matchMedia("(display-mode: fullscreen)").matches && !isFullscreen()))
       h += `<div class="row"><button class="btn" id="doFs">${isFullscreen() ? "Quitter le plein écran" : "Passer en plein écran"}</button></div>`;

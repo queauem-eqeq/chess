@@ -55,7 +55,7 @@ export async function render(root, { id }) {
     } else ui.setClock(null);
 
     if (row.status === "finished" || row.status === "aborted") ui.setResult(row.status === "aborted" ? "—" : row.result.replace("1/2-1/2", "½-½"));
-    if (prevStatus === "waiting" && row.status === "active") { play("start"); if (document.hidden) document.title = "▶ Partie commencée — Échiquier"; }
+    if (prevStatus === "waiting" && row.status === "active") { play("start"); if (document.hidden) document.title = "▶ Partie commencée — Échèquémat"; }
     if (prevStatus === "active" && (row.status === "finished" || row.status === "aborted")) { play("end"); if (myColor) loadMyProfile(); }
     if (row.rematch_id && (!rematch || rematch.id !== row.rematch_id)) {
       const { data } = await sb.from("games").select("*").eq("id", row.rematch_id).maybeSingle();
@@ -214,7 +214,7 @@ export async function render(root, { id }) {
     if (el) el.textContent = Math.max(0, left);
     if (left <= -1 && !claimT) claim();
   }, 500);
-  const onVis = () => { if (!document.hidden) { document.title = "Échiquier — échecs en ligne"; load(); } };
+  const onVis = () => { if (!document.hidden) { document.title = "Échèquémat — échecs en ligne"; load(); } };
   document.addEventListener("visibilitychange", onVis);
   const offAuth = onAuth(() => g && apply(g));
 

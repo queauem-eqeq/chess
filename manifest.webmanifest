@@ -1,6 +1,6 @@
 {
-  "name": "Échiquier — échecs en ligne",
-  "short_name": "Échiquier",
+  "name": "Échèquémat — échecs en ligne",
+  "short_name": "Échèquémat",
   "description": "Échecs en ligne : parties rapides, pendules, classement Elo, contre l'ordinateur.",
   "id": "./",
   "start_url": "./#/",

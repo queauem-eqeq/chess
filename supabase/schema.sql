@@ -1,5 +1,5 @@
 -- =====================================================================
---  Échiquier – schéma Supabase
+--  Échèquémat – schéma Supabase
 --  À exécuter une seule fois : Supabase > SQL Editor > New query > coller > Run
 -- =====================================================================
 
