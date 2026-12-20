@@ -1,5 +1,5 @@
-import { configured, sb, session, getProfiles, offlineNote } from "../supa.js?v=20261220180908";
-import { avatar, aiAvatar, esc, tcLabel, speed, timeAgo, TERMINATIONS } from "../ui.js?v=20261220180908";
+import { configured, sb, session, getProfiles, offlineNote } from "../supa.js?v=20261220181026";
+import { avatar, aiAvatar, esc, tcLabel, speed, timeAgo, TERMINATIONS } from "../ui.js?v=20261220181026";
 
 const PAGE = 20;
 
@@ -17,6 +17,7 @@ export async function render(root, { username }) {
       <div class="profile-id">
         <p class="label">Joueur${me ? " · votre profil" : ""}</p>
         <h1 class="display">${esc(p.username)}</h1>
+        ${p.full_name ? `<p class="profile-name">${esc(p.full_name)}</p>` : ""}
         <div class="profile-meta">
           ${p.bio ? `<p class="bio">${esc(p.bio)}</p>` : ""}
           <p class="label dim">Membre depuis ${new Date(p.created_at).toLocaleDateString("fr-FR", { month: "long", year: "numeric" })}</p>

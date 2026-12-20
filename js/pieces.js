@@ -1,4 +1,4 @@
-import { CBURNETT_LIGHT, CBURNETT_DARK } from "./pieces-cburnett.js?v=20261220180908";
+import { CBURNETT_LIGHT, CBURNETT_DARK } from "./pieces-cburnett.js?v=20261220181026";
 
 export const ROLES = ["pawn", "knight", "bishop", "rook", "queen", "king"];
 export const ROLE_OF = { p: "pawn", n: "knight", b: "bishop", r: "rook", q: "queen", k: "king" };

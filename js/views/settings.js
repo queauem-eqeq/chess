@@ -1,8 +1,8 @@
 import { Chessground } from "chessground";
-import { prefs, setPrefs, BOARDS, PIECE_COLORS, ACCENTS, DEFAULTS, boardSvg } from "../prefs.js?v=20261220180908";
-import { PIECE_SETS, pieceSvg, svgUrl } from "../pieces.js?v=20261220180908";
-import { configured, sb, session, loadMyProfile, uploadAvatar, signOut, updatePassword, onAuth, rpc, offlineNote } from "../supa.js?v=20261220180908";
-import { avatar, esc, toast, go, confirmBox, passwordToggles } from "../ui.js?v=20261220180908";
+import { prefs, setPrefs, BOARDS, PIECE_COLORS, ACCENTS, DEFAULTS, boardSvg } from "../prefs.js?v=20261220181026";
+import { PIECE_SETS, pieceSvg, svgUrl } from "../pieces.js?v=20261220181026";
+import { configured, sb, session, loadMyProfile, uploadAvatar, signOut, updatePassword, onAuth, rpc, offlineNote } from "../supa.js?v=20261220181026";
+import { avatar, esc, toast, go, confirmBox, passwordToggles } from "../ui.js?v=20261220181026";
 
 const SAMPLE = "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 3 5";
 
@@ -124,6 +124,7 @@ export async function render(root) {
           ${p.avatar_url ? `<button class="btn ghost sm" id="rmPhoto">Retirer</button>` : ""}
           <p class="muted small">JPG ou PNG, recadrée en carré.</p></div></div>
         <form class="form" id="profForm">
+          <label class="field"><span class="label">Nom &amp; prénom</span><input name="full_name" value="${esc(p.full_name || "")}" maxlength="80" autocomplete="name" placeholder="Ex. : Marie Dupont"><small class="muted">Visible sur votre profil, pour que les autres joueurs sachent qui vous êtes.</small></label>
           <label class="field"><span class="label">Pseudo</span><input name="username" value="${esc(p.username)}" required pattern="[A-Za-z0-9_\\-]{3,20}" maxlength="20"></label>
           <label class="field"><span class="label">Bio</span><textarea name="bio" maxlength="300" rows="3" placeholder="Ouverture favorite, club, ville…">${esc(p.bio || "")}</textarea></label>
           <button class="btn primary">Enregistrer le profil</button>
@@ -148,8 +149,9 @@ export async function render(root) {
     $("#profForm").onsubmit = async (e) => {
       e.preventDefault();
       const username = e.target.username.value.trim(), bio = e.target.bio.value.trim();
+      const full_name = e.target.full_name.value.trim().replace(/\s+/g, " ");
       if (username.toLowerCase() !== p.username.toLowerCase() && !(await rpc("username_available", { p_username: username }))) { toast("Ce pseudo est déjà pris.", "error"); return; }
-      const { error } = await sb.from("profiles").update({ username, bio }).eq("id", p.id);
+      const { error } = await sb.from("profiles").update({ username, bio, full_name }).eq("id", p.id);
       if (error) toast(error.message.includes("duplicate") ? "Ce pseudo est déjà pris." : error.message, "error");
       else { toast("Profil enregistré"); await loadMyProfile(); paintAccount(); }
     };

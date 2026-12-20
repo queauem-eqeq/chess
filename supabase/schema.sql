@@ -13,6 +13,7 @@ create table if not exists public.profiles (
   username    text not null,
   avatar_url  text,
   bio         text not null default '',
+  full_name   text not null default '',
   rating      int  not null default 1500,
   games       int  not null default 0,
   wins        int  not null default 0,
@@ -21,8 +22,11 @@ create table if not exists public.profiles (
   prefs       jsonb not null default '{}'::jsonb,
   created_at  timestamptz not null default now(),
   constraint username_format check (username ~ '^[A-Za-z0-9_-]{3,20}$'),
-  constraint bio_length check (char_length(bio) <= 300)
+  constraint bio_length check (char_length(bio) <= 300),
+  constraint full_name_length check (char_length(full_name) <= 80)
 );
+-- (bases créées avant l'ajout du nom & prénom)
+alter table public.profiles add column if not exists full_name text not null default '';
 create unique index if not exists profiles_username_lower on public.profiles (lower(username));
 create index if not exists profiles_rating_idx on public.profiles (rating desc);
 
@@ -78,9 +82,9 @@ create policy profiles_update on public.profiles for update
   using (auth.uid() = id) with check (auth.uid() = id);
 create policy games_read      on public.games for select using (true);
 
--- Un joueur ne peut modifier que son pseudo, sa photo, sa bio et ses préférences
+-- Un joueur ne peut modifier que son pseudo, son nom & prénom, sa photo, sa bio et ses préférences
 revoke insert, update, delete on public.profiles from anon, authenticated;
-grant update (username, avatar_url, bio, prefs) on public.profiles to authenticated;
+grant update (username, avatar_url, bio, prefs, full_name) on public.profiles to authenticated;
 revoke insert, update, delete on public.games from anon, authenticated;
 
 -- ---------------------------------------------------------------------

@@ -376,6 +376,7 @@ a.pname:hover { text-decoration: underline; }
 .profile-id { display: flex; flex-direction: column; min-height: 200px; min-width: 0; }
 .profile-id .display { margin: 6px 0 0 -.035em; padding-top: .06em; line-height: .92; font-size: clamp(48px, 8vw, 96px); overflow-wrap: anywhere; }
 .profile-id .label { margin: 0; }
+.profile-name { margin: 10px 0 0; font-size: 18px; font-weight: 600; color: var(--text); }
 .profile-meta { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; margin-top: auto; padding-top: 16px; }
 .bio { margin: 0; max-width: 520px; color: var(--muted); }
 .profile-rating { text-align: right; display: flex; flex-direction: column; justify-content: flex-end; }
