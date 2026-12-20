@@ -1,9 +1,9 @@
-import { configured, session, rpc } from "../supa.js?v=20261220175136";
-import { esc, go } from "../ui.js?v=20261220175136";
+import { configured, session, rpc } from "../supa.js?v=20261220175542";
+import { esc, go } from "../ui.js?v=20261220175542";
 
 export async function render(root, { code }) {
   if (!configured) {
-    root.innerHTML = `<div class="page narrow"><h2 class="display sm">Mode en ligne</h2><p class="muted">Le mode en ligne n'est pas encore configuré.</p><a class="btn" href="#/">Retour</a></div>`;
+    root.innerHTML = `<div class="page narrow"><h2 class="display sm">Mode en ligne</h2><p class="muted">${offlineNote("Les invitations")}</p><a class="btn" href="#/">Retour</a></div>`;
     return;
   }
   if (!session.user) {

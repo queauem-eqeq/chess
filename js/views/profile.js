@@ -1,10 +1,10 @@
-import { configured, sb, session, getProfiles } from "../supa.js?v=20261220175136";
-import { avatar, aiAvatar, esc, tcLabel, speed, timeAgo, TERMINATIONS } from "../ui.js?v=20261220175136";
+import { configured, sb, session, getProfiles, offlineNote } from "../supa.js?v=20261220175542";
+import { avatar, aiAvatar, esc, tcLabel, speed, timeAgo, TERMINATIONS } from "../ui.js?v=20261220175542";
 
 const PAGE = 20;
 
 export async function render(root, { username }) {
-  if (!configured) { root.innerHTML = `<div class="page narrow"><p class="muted">Les profils seront disponibles une fois le mode en ligne configuré.</p></div>`; return; }
+  if (!configured) { root.innerHTML = `<div class="page narrow"><p class="muted">${offlineNote("Les profils joueurs")}</p></div>`; return; }
   root.innerHTML = `<div class="page loading"><span class="spinner"></span></div>`;
   const { data: p } = await sb.from("profiles").select("*").ilike("username", username.replace(/[_%\\]/g, "\\$&")).maybeSingle();
   if (!p) { root.innerHTML = `<div class="page narrow"><h2 class="display sm">Joueur introuvable</h2><a class="btn" href="#/classement">Classement</a></div>`; return; }

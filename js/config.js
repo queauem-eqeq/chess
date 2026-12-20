@@ -6,3 +6,6 @@
 // =====================================================================
 export const SUPABASE_URL = "https://tigrqjrcetoltyzkwqxk.supabase.co";
 export const SUPABASE_ANON_KEY = "sb_publishable_f1RFekbGAArel9GVhbt64A_0gwMGM0N";
+
+// Adresse du site public : utilisée seulement par une copie hors ligne (aperçu) pour renvoyer vers le vrai site.
+export const SITE_URL = "";

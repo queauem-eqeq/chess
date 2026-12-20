@@ -1,12 +1,12 @@
-import { configured, sb, session } from "../supa.js?v=20261220175136";
-import { avatar, esc } from "../ui.js?v=20261220175136";
+import { configured, sb, session, offlineNote } from "../supa.js?v=20261220175542";
+import { avatar, esc } from "../ui.js?v=20261220175542";
 
 export async function render(root) {
   root.innerHTML = `<div class="page">
     <div class="page-head"><p class="label">Elo · parties classées</p><h1 class="display">Classement</h1></div>
     <div id="lb" class="table-wrap"><div class="loading"><span class="spinner"></span></div></div></div>`;
   const box = root.querySelector("#lb");
-  if (!configured) { box.innerHTML = `<p class="muted">Le classement sera disponible une fois le mode en ligne configuré.</p>`; return; }
+  if (!configured) { box.innerHTML = `<p class="muted">${offlineNote("Le classement")}</p>`; return; }
   const { data, error } = await sb.from("profiles").select("id,username,avatar_url,rating,games,wins,draws,losses")
     .gt("games", 0).order("rating", { ascending: false }).limit(100);
   if (error) { box.innerHTML = `<p class="muted">${esc(error.message)}</p>`; return; }

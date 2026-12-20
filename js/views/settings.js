@@ -1,8 +1,8 @@
 import { Chessground } from "chessground";
-import { prefs, setPrefs, BOARDS, PIECE_COLORS, ACCENTS, DEFAULTS, boardSvg } from "../prefs.js?v=20261220175136";
-import { PIECE_SETS, pieceSvg, svgUrl } from "../pieces.js?v=20261220175136";
-import { configured, sb, session, loadMyProfile, uploadAvatar, signOut, updatePassword, onAuth, rpc } from "../supa.js?v=20261220175136";
-import { avatar, esc, toast, go, confirmBox, passwordToggles } from "../ui.js?v=20261220175136";
+import { prefs, setPrefs, BOARDS, PIECE_COLORS, ACCENTS, DEFAULTS, boardSvg } from "../prefs.js?v=20261220175542";
+import { PIECE_SETS, pieceSvg, svgUrl } from "../pieces.js?v=20261220175542";
+import { configured, sb, session, loadMyProfile, uploadAvatar, signOut, updatePassword, onAuth, rpc, offlineNote } from "../supa.js?v=20261220175542";
+import { avatar, esc, toast, go, confirmBox, passwordToggles } from "../ui.js?v=20261220175542";
 
 const SAMPLE = "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 3 5";
 
@@ -113,7 +113,7 @@ export async function render(root) {
   /* ---------- Compte ---------- */
   function paintAccount() {
     const acc = $("#account");
-    if (!configured) { acc.innerHTML = `<h2 class="label">Compte</h2><p class="muted small">Les comptes seront disponibles une fois le mode en ligne configuré. Vos réglages sont mémorisés sur cet appareil.</p>`; return; }
+    if (!configured) { acc.innerHTML = `<h2 class="label">Compte</h2><p class="muted small">${offlineNote("Le compte joueur")} Vos réglages d'apparence sont mémorisés sur cet appareil.</p>`; return; }
     const p = session.profile;
     if (!p) { acc.innerHTML = `<h2 class="label">Compte</h2><p class="muted small">Connectez-vous pour retrouver vos réglages sur tous vos appareils.</p><div class="row"><a class="btn primary" href="#/connexion">Connexion</a><a class="btn" href="#/inscription">Créer un compte</a></div>`; return; }
     acc.innerHTML = `<h2 class="label">Compte</h2>

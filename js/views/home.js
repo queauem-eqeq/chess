@@ -1,5 +1,5 @@
-import { configured, session, sb, rpc, getProfiles, onAuth } from "../supa.js?v=20261220175136";
-import { esc, avatar, tcLabel, speed, modal, toast, go, MINUTES, INCREMENTS, QUICK, $, timeAgo } from "../ui.js?v=20261220175136";
+import { configured, session, sb, rpc, getProfiles, onAuth, offlineNote } from "../supa.js?v=20261220175542";
+import { esc, avatar, tcLabel, speed, modal, toast, go, MINUTES, INCREMENTS, QUICK, $, timeAgo } from "../ui.js?v=20261220175542";
 
 const LEVELS = { 1: "Débutant", 2: "Intermédiaire", 3: "Confirmé", 4: "Expert" };
 
@@ -20,7 +20,7 @@ export async function render(root) {
 
     <div class="home-grid">
       <section class="block">
-        <div class="block-head"><h2 class="label">Partie rapide</h2><span class="label dim">${configured ? "Classée · adversaire automatique" : "Mode en ligne à configurer"}</span></div>
+        <div class="block-head"><h2 class="label">Partie rapide</h2><span class="label dim">${configured ? "Classée · adversaire automatique" : "Sur le site en ligne"}</span></div>
         <div class="quick">
           ${QUICK.map(([m, i]) => `<button class="quick-tile" data-m="${m}" data-i="${i}"><span class="qt-tc">${m}+${i}</span><span class="qt-sp">${speed(m * 60000, i * 1000)}</span></button>`).join("")}
         </div>
@@ -51,7 +51,7 @@ export async function render(root) {
 
   const needOnline = () => {
     if (!configured) {
-      modal("Mode en ligne", `<p>Le jeu en ligne, les comptes et le classement nécessitent une base Supabase.</p><p class="muted">Suivez le guide du fichier <b>README.md</b> puis renseignez <code>js/config.js</code>. En attendant, vous pouvez jouer contre l'ordinateur ou sur le même écran.</p>`);
+      modal("Mode en ligne", `<p>${offlineNote("Le jeu en ligne, les comptes et le classement")}</p>`);
       return false;
     }
     if (!session.user) { sessionStorage.setItem("returnTo", location.hash || "#/"); go("#/connexion"); return false; }
@@ -78,7 +78,7 @@ export async function render(root) {
   };
 
   if (!configured) {
-    const msg = `<div class="empty">Disponible après la configuration du mode en ligne (voir README).</div>`;
+    const msg = `<div class="empty">${offlineNote("Parties ouvertes et classement")}</div>`;
     $("#lobby").innerHTML = msg; $("#top").innerHTML = msg;
     return;
   }

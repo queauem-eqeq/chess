@@ -1,13 +1,13 @@
-import { GameUI } from "../game-ui.js?v=20261220175136";
-import { configured, sb, session, rpc, getProfiles, profileCache, serverNow, syncTime, loadMyProfile, onAuth } from "../supa.js?v=20261220175136";
-import { avatar, aiAvatar, esc, tcLabel, speed, resultText, toast, copyText, go, confirmBox } from "../ui.js?v=20261220175136";
-import { play } from "../sound.js?v=20261220175136";
+import { GameUI } from "../game-ui.js?v=20261220175542";
+import { configured, sb, session, rpc, getProfiles, profileCache, serverNow, syncTime, loadMyProfile, onAuth, offlineNote } from "../supa.js?v=20261220175542";
+import { avatar, aiAvatar, esc, tcLabel, speed, resultText, toast, copyText, go, confirmBox } from "../ui.js?v=20261220175542";
+import { play } from "../sound.js?v=20261220175542";
 
 const LEVELS = { 1: "Débutant", 2: "Intermédiaire", 3: "Confirmé", 4: "Expert" };
 
 export async function render(root, { id }) {
   if (!configured) {
-    root.innerHTML = `<div class="page narrow"><h2 class="display sm">Mode en ligne</h2><p class="muted">Le mode en ligne n'est pas encore configuré (voir README.md).</p><a class="btn" href="#/">Retour</a></div>`;
+    root.innerHTML = `<div class="page narrow"><h2 class="display sm">Mode en ligne</h2><p class="muted">${offlineNote("Les parties en ligne")}</p><a class="btn" href="#/">Retour</a></div>`;
     return;
   }
   root.innerHTML = `<div class="page game-page"></div>`;

@@ -1,9 +1,9 @@
-import { configured, session, signIn, signUp, resetPassword, updatePassword } from "../supa.js?v=20261220175136";
-import { esc, toast, go, passwordToggles } from "../ui.js?v=20261220175136";
+import { configured, session, signIn, signUp, resetPassword, updatePassword } from "../supa.js?v=20261220175542";
+import { esc, toast, go, passwordToggles } from "../ui.js?v=20261220175542";
 
 export async function render(root, { tab }) {
   if (!configured) {
-    root.innerHTML = `<div class="page narrow"><h2 class="display sm">Comptes joueurs</h2><p class="muted">Les comptes nécessitent la configuration Supabase (voir README.md).</p><a class="btn" href="#/">Retour</a></div>`;
+    root.innerHTML = `<div class="page narrow"><h2 class="display sm">Comptes joueurs</h2><p class="muted">${offlineNote("Les comptes joueurs")}</p><a class="btn" href="#/">Retour</a></div>`;
     return;
   }
   const back = () => { const r = sessionStorage.getItem("returnTo"); sessionStorage.removeItem("returnTo"); go(r && !r.includes("connexion") && !r.includes("inscription") ? r : "#/"); };

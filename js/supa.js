@@ -1,8 +1,17 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=20261220175136";
-import { setPrefs, prefsForProfile, onPrefs } from "./prefs.js?v=20261220175136";
+import { SUPABASE_URL, SUPABASE_ANON_KEY, SITE_URL } from "./config.js?v=20261220175542";
+import { setPrefs, prefsForProfile, onPrefs } from "./prefs.js?v=20261220175542";
 
 export const configured = !!(SUPABASE_URL && SUPABASE_ANON_KEY && !SUPABASE_URL.includes("VOTRE"));
 export let sb = null;
+
+/** Message affiché quand le mode en ligne n'est pas disponible (aperçu hors ligne ou base non configurée) */
+export function offlineNote(what) {
+  if (SITE_URL) {
+    const label = SITE_URL.replace(/^https?:\/\//, "").replace(/\/$/, "");
+    return `${what} : disponible sur le site <a href="${SITE_URL}" target="_blank" rel="noopener">${label}</a>. Cet aperçu permet de jouer contre l'ordinateur ou à deux sur le même écran.`;
+  }
+  return `${what} : nécessite la configuration Supabase (voir README.md).`;
+}
 
 export const session = { user: null, profile: null };
 const listeners = new Set();
