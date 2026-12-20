@@ -1,4 +1,4 @@
-import { pieceCss } from "./pieces.js?v=20261220181026";
+import { pieceCss, PIECE_SETS, DEFAULT_SET } from "./pieces.js?v=20261220222533";
 
 /* Plateaux : couleur claire, couleur foncée, motif éventuel des cases foncées */
 export const BOARDS = {
@@ -15,9 +15,10 @@ export const BOARDS = {
   contraste: { name: "Noir & blanc",  light: "#ffffff", dark: "#000000" },
 };
 
-/* Couleurs de pièces : remplissage / trait pour chaque camp */
+/* Couleurs de pièces : remplissage / trait pour chaque camp.
+   « origine » = dessin d'origine du jeu, sans filtre de couleur. */
 export const PIECE_COLORS = {
-  classique: { name: "Classique",      whiteFill: "#ffffff", whiteLine: "#111111", blackFill: "#141414", blackLine: "#ececec" },
+  origine:   { name: "Couleurs d'origine", whiteFill: "#ffffff", whiteLine: "#111111", blackFill: "#141414", blackLine: "#ececec" },
   creme:     { name: "Crème & encre",  whiteFill: "#f4ecdc", whiteLine: "#1b1a18", blackFill: "#1b1a18", blackLine: "#f4ecdc" },
   pixel:     { name: "Pixel",          whiteFill: "#ffffff", whiteLine: "#9b9aa0", blackFill: "#15172b", blackLine: "#9b9aa0" },
   rouge:     { name: "Rouge & noir",   whiteFill: "#f6eedc", whiteLine: "#d4432f", blackFill: "#111111", blackLine: "#f6eedc" },
@@ -29,7 +30,7 @@ export const ACCENTS = ["#d94a33", "#e9e2d8", "#e8b23a", "#1fc8b4", "#7c8a6c", "
 export const DEFAULTS = {
   pieceSet: "cburnett",
   board: "pierre", boardLight: "#e9e2d8", boardDark: "#9d9284", boardPattern: "",
-  pieceColors: "classique",
+  pieceColors: "origine",
   whiteFill: "#ffffff", whiteLine: "#111111", blackFill: "#141414", blackLine: "#ececec",
   accent: "#d94a33",
   coords: true, showDests: true, animation: true, sound: true, autoQueen: false, premoves: true,
@@ -65,17 +66,41 @@ function lum(hex) {
   return (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
 }
 
+/* Filtre bicolore : les zones sombres du dessin prennent une couleur, les zones claires l'autre.
+   Il recolore n'importe quel jeu en gardant ses nuances et son lissage. */
+const hex3 = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => (v / 255).toFixed(4)); };
+function duoFilter(id, dark, light) {
+  const a = hex3(dark), b = hex3(light);
+  const ch = (i, n) => `<feFunc${n} type="table" tableValues="${a[i]} ${b[i]}"/>`;
+  return `<filter id="${id}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  0 0 0 1 0"/><feComponentTransfer>${ch(0, "R")}${ch(1, "G")}${ch(2, "B")}</feComponentTransfer></filter>`;
+}
+let filterEl;
+function applyPieceFilters(p) {
+  if (!filterEl) {
+    filterEl = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    filterEl.setAttribute("aria-hidden", "true");
+    filterEl.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
+    document.body.prepend(filterEl);
+  }
+  // Blancs : contour sombre → couleur du trait, corps clair → couleur du fond. Noirs : l'inverse.
+  filterEl.innerHTML = duoFilter("duo-w", p.whiteLine, p.whiteFill) + duoFilter("duo-b", p.blackFill, p.blackLine);
+  document.documentElement.classList.toggle("duo", p.pieceColors !== "origine");
+}
+
 let styleEl;
 export function applyPrefs() {
   if (!styleEl) { styleEl = document.createElement("style"); styleEl.id = "prefs-style"; document.head.appendChild(styleEl); }
   const p = prefs;
+  if (!PIECE_SETS[p.pieceSet]) p.pieceSet = DEFAULT_SET;   // anciens jeux (Minimal, Lettres…) retirés
+  if (p.pieceColors === "classique") p.pieceColors = "origine";
+  applyPieceFilters(p);
   const board = `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(boardSvg(p.boardLight, p.boardDark, p.boardPattern))}")`;
   const accentInk = lum(p.accent) > 0.6 ? "#111" : "#fff";
   styleEl.textContent = `
 :root{--accent:${p.accent};--accent-ink:${accentInk};--sq-light:${p.boardLight};--sq-dark:${p.boardDark};}
 cg-board{background-image:${board};background-size:100% 100%;}
 .board-swatch-current{background-image:${board};}
-${pieceCss(p)}`;
+${pieceCss(p.pieceSet)}`;
   document.documentElement.classList.toggle("no-coords", !p.coords);
 }
 

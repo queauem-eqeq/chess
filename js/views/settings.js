@@ -1,8 +1,9 @@
 import { Chessground } from "chessground";
-import { prefs, setPrefs, BOARDS, PIECE_COLORS, ACCENTS, DEFAULTS, boardSvg } from "../prefs.js?v=20261220181026";
-import { PIECE_SETS, pieceSvg, svgUrl } from "../pieces.js?v=20261220181026";
-import { configured, sb, session, loadMyProfile, uploadAvatar, signOut, updatePassword, onAuth, rpc, offlineNote } from "../supa.js?v=20261220181026";
-import { avatar, esc, toast, go, confirmBox, passwordToggles } from "../ui.js?v=20261220181026";
+import { prefs, setPrefs, BOARDS, PIECE_COLORS, ACCENTS, DEFAULTS, boardSvg } from "../prefs.js?v=20261220222533";
+import { PIECE_SETS, pieceUrl } from "../pieces.js?v=20261220222533";
+const svgUrl = (svg) => `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`;
+import { configured, sb, session, loadMyProfile, uploadAvatar, signOut, updatePassword, onAuth, rpc, offlineNote } from "../supa.js?v=20261220222533";
+import { avatar, esc, toast, go, confirmBox, passwordToggles } from "../ui.js?v=20261220222533";
 
 const SAMPLE = "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 3 5";
 
@@ -52,6 +53,7 @@ export async function render(root) {
               .map(([k, l]) => `<label class="switch"><input type="checkbox" data-t="${k}"><span></span>${l}</label>`).join("")}
           </div>
           <button class="btn ghost sm" id="resetPrefs">Réinitialiser l'apparence</button>
+          <details class="credits"><summary class="label">Crédits des jeux de pièces</summary><ul>${Object.values(PIECE_SETS).map((s) => `<li><b>${s.name}</b> : ${s.author} (${s.license})</li>`).join("")}</ul><p class="muted small">Dessins diffusés par le projet lichess.org.</p></details>
         </section>
       </div>
     </div></div>`;
@@ -64,12 +66,12 @@ export async function render(root) {
   const $ = (s) => root.querySelector(s);
 
   function paint() {
-    $("#sets").innerHTML = Object.entries(PIECE_SETS).map(([k, name]) => `
-      <button class="choice ${prefs.pieceSet === k ? "on" : ""}" data-set="${k}">
+    $("#sets").innerHTML = Object.entries(PIECE_SETS).map(([k, set]) => `
+      <button class="choice ${prefs.pieceSet === k ? "on" : ""}" data-set="${k}" title="${set.desc}">
         <span class="set-prev" style="background:${prefs.boardLight}">
-          <i style='background-image:${svgUrl(pieceSvg(k, "knight", prefs.whiteFill, prefs.whiteLine))}'></i>
-          <i style='background-image:${svgUrl(pieceSvg(k, "queen", prefs.blackFill, prefs.blackLine))}'></i>
-        </span><span class="label">${name}</span></button>`).join("");
+          <i class="tint-w" style='background-image:url("${pieceUrl(k, "white", "knight")}")'></i>
+          <i class="tint-b" style='background-image:url("${pieceUrl(k, "black", "queen")}")'></i>
+        </span><span class="label">${set.name}</span><small class="set-desc">${set.desc}</small></button>`).join("");
     $("#pcolors").innerHTML = Object.entries(PIECE_COLORS).map(([k, c]) => `
       <button class="chip ${prefs.pieceColors === k ? "on" : ""}" data-pc="${k}"><i style="background:${c.whiteFill};border-color:${c.whiteLine}"></i><i style="background:${c.blackFill};border-color:${c.blackLine}"></i>${c.name}</button>`).join("")
       + `<button class="chip ${prefs.pieceColors === "custom" ? "on" : ""}" disabled>Perso</button>`;

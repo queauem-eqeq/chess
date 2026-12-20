@@ -16,7 +16,7 @@ Site d'échecs inspiré de lichess, hébergé sur GitHub Pages, avec une base Su
 - **Comptes** : pseudo, e-mail et mot de passe, photo de profil, bio, mot de passe oublié.
 - **Classement Elo** : départ à 1500, facteur K 40 pendant les 30 premières parties puis 20.
 - **Profil** : statistiques, courbe Elo, historique des parties (y compris contre l'ordinateur).
-- **Préférences** : 4 styles de pièces (Classique, Minimal, Pixel, Lettres), 5 palettes de pièces plus des couleurs libres, 11 plateaux plus des couleurs libres et des cases hachurées, couleur d'accent, options de jeu. Elles sont enregistrées sur l'appareil et synchronisées avec le compte.
+- **Préférences** : 10 jeux de pièces de référence (Wikipédia/cburnett, Merida, Alpha, Leipzig, Companion, Staunton, Maestro, Chessnut, Pictogramme, Pixel), couleurs d'origine ou 4 palettes plus des couleurs libres (filtre bicolore), 11 plateaux plus des couleurs libres et des cases hachurées, couleur d'accent, options de jeu. Elles sont enregistrées sur l'appareil et synchronisées avec le compte.
 - Taille des cases fixe : 64 px sur ordinateur, 46 px sur mobile.
 
 **Un compte est obligatoire pour entrer** : sans connexion, toutes les pages renvoient vers la connexion ou l'inscription (pseudo, e-mail, mot de passe). Un lien d'invitation ouvert sans compte mène à l'inscription, puis à la partie.
@@ -47,7 +47,7 @@ Site d'échecs inspiré de lichess, hébergé sur GitHub Pages, avec une base Su
 | `js/game-ui.js` | Plateau, pendules, matériel, liste et navigation des coups |
 | `js/views/*.js` | Pages : accueil, partie en ligne, ordinateur, profil, classement, réglages, connexion |
 | `js/engine-worker.js` | Moteur de l'ordinateur (alpha-bêta et recherche de calme) |
-| `js/pieces.js`, `js/pieces-cburnett.js` | Jeux de pièces recolorables |
+| `js/pieces.js`, `pieces/` | Les 10 jeux de pièces (SVG) et leurs crédits |
 | `js/prefs.js` | Préférences, plateaux et palettes |
 | `js/supa.js` | Connexion Supabase, comptes, photos |
 | `supabase/schema.sql` | Tables, sécurité, fonctions de jeu, calcul Elo |
@@ -61,7 +61,9 @@ Site d'échecs inspiré de lichess, hébergé sur GitHub Pages, avec une base Su
 
 ## Licences
 
-Le plateau vient de [chessground](https://github.com/lichess-org/chessground) (GPL-3.0) et les pièces « Classique » de cburnett (GPLv2+). Les règles sont gérées par [chess.js](https://github.com/jhlywa/chess.js) (BSD-2). Les jeux Minimal, Pixel et Lettres ont été dessinés pour ce projet.
+Le plateau vient de [chessground](https://github.com/lichess-org/chessground) (GPL-3.0) et les règles de [chess.js](https://github.com/jhlywa/chess.js) (BSD-2).
+
+Jeux de pièces (dessins diffusés par [lichess](https://github.com/lichess-org/lila/blob/master/COPYING.md)) : cburnett — Colin M.L. Burnett (GPLv2+) ; Merida et Leipzig — Armando Hernández Marroquín (GPLv2+ / freeware) ; Alpha — Eric Bentzen (usage personnel non commercial) ; Companion — David L. Brown (freeware) ; Staunty et Maestro — sadsnake1 (CC BY-NC-SA 4.0) ; Chessnut — Alexis Luengas (Apache 2.0) ; Kiwen-suwi — neverRare (CC BY 4.0) ; Pixel — therealqtpi (AGPLv3+).
 
 ## Publier une mise à jour
 
