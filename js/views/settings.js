@@ -2,7 +2,7 @@ import { Chessground } from "chessground";
 import { prefs, setPrefs, BOARDS, PIECE_COLORS, ACCENTS, DEFAULTS, boardSvg } from "../prefs.js";
 import { PIECE_SETS, pieceSvg, svgUrl } from "../pieces.js";
 import { configured, sb, session, loadMyProfile, uploadAvatar, signOut, updatePassword, onAuth, rpc } from "../supa.js";
-import { avatar, esc, toast, go, confirmBox } from "../ui.js";
+import { avatar, esc, toast, go, confirmBox, passwordToggles } from "../ui.js";
 
 const SAMPLE = "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 3 5";
 
@@ -131,6 +131,7 @@ export async function render(root) {
         <button class="btn">Changer le mot de passe</button>
       </form>
       <div class="row"><a class="btn ghost" href="#/@/${esc(p.username)}">Voir mon profil</a><button class="btn ghost" id="logout">Se déconnecter</button></div>`;
+    passwordToggles(acc);
     $("#photo").onchange = async (e) => {
       const f = e.target.files[0]; if (!f) return;
       try { toast("Envoi de la photo…"); await uploadAvatar(f); toast("Photo mise à jour"); paintAccount(); }

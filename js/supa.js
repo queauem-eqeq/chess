@@ -99,7 +99,7 @@ export async function updatePassword(password) {
 export async function uploadAvatar(file) {
   const blob = await resizeImage(file, 320);
   const path = `${session.user.id}/avatar-${Date.now()}.jpg`;
-  const { error } = await sb.storage.from("avatars").upload(path, blob, { contentType: "image/jpeg", upsert: true });
+  const { error } = await sb.storage.from("avatars").upload(path, blob, { contentType: "image/jpeg", upsert: false, cacheControl: "31536000" });
   if (error) throw new Error(error.message);
   const { data } = sb.storage.from("avatars").getPublicUrl(path);
   const { error: e2 } = await sb.from("profiles").update({ avatar_url: data.publicUrl }).eq("id", session.user.id);

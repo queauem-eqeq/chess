@@ -1,5 +1,5 @@
 import { configured, session, signIn, signUp, resetPassword, updatePassword } from "../supa.js";
-import { esc, toast, go } from "../ui.js";
+import { esc, toast, go, passwordToggles } from "../ui.js";
 
 export async function render(root, { tab }) {
   if (!configured) {
@@ -13,6 +13,7 @@ export async function render(root, { tab }) {
       <p class="label">Mot de passe</p><h1 class="display sm">Nouveau mot de passe</h1>
       <form class="form"><label class="field"><span class="label">Nouveau mot de passe</span><input name="pw" type="password" minlength="6" required autocomplete="new-password"></label>
       <button class="btn primary block">Enregistrer</button><p class="err"></p></form></div></div>`;
+    passwordToggles(root);
     root.querySelector("form").onsubmit = async (e) => {
       e.preventDefault();
       try { await updatePassword(e.target.pw.value); toast("Mot de passe modifié"); go("#/"); }
@@ -39,6 +40,7 @@ export async function render(root, { tab }) {
       </form>
     </div></div>`;
 
+  passwordToggles(root);
   const f = root.querySelector("form"), err = root.querySelector(".err");
   f.onsubmit = async (e) => {
     e.preventDefault(); err.textContent = "";
