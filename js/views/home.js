@@ -9,8 +9,8 @@ export async function render(root) {
     <section class="hero">
       <div class="hero-text">
         <p class="label">64 cases · 32 pièces · 1 adversaire</p>
-        <h1 class="display">Échecs<br>en ligne</h1>
-        <p class="hero-lines mono">Réfléchir. Calculer. Jouer.<br>Partie rapide, défi entre amis ou contre l'ordinateur.</p>
+        <h1 class="display">Jouer</h1>
+        <p class="hero-lines mono">Réfléchir. Calculer. Gagner.<br>Partie rapide, défi entre amis ou contre l'ordinateur.</p>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="art-a checker"></div><div class="art-b checker fine"></div>
@@ -27,7 +27,7 @@ export async function render(root) {
       </section>
 
       <section class="block side-actions-home">
-        <h2 class="label">Jouer</h2>
+        <h2 class="label">Modes de jeu</h2>
         <button class="big-btn" data-act="create"><span>Créer une partie</span><small>Cadence et couleur au choix</small></button>
         <button class="big-btn" data-act="friend"><span>Défier un ami</span><small>Lien d'invitation privé</small></button>
         <button class="big-btn accent" data-act="ai"><span>Contre l'ordinateur</span><small>4 niveaux · hors ligne</small></button>
