@@ -1,4 +1,4 @@
-import { pieceCss, PIECE_SETS, DEFAULT_SET } from "./pieces.js?v=20261220222533";
+import { pieceCss, PIECE_SETS, DEFAULT_SET } from "./pieces.js?v=20261220231934";
 
 /* Plateaux : couleur claire, couleur foncée, motif éventuel des cases foncées */
 export const BOARDS = {

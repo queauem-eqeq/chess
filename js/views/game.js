@@ -1,7 +1,7 @@
-import { GameUI } from "../game-ui.js?v=20261220222533";
-import { configured, sb, session, rpc, getProfiles, profileCache, serverNow, syncTime, loadMyProfile, onAuth, offlineNote } from "../supa.js?v=20261220222533";
-import { avatar, aiAvatar, esc, tcLabel, speed, resultText, toast, copyText, go, confirmBox } from "../ui.js?v=20261220222533";
-import { play } from "../sound.js?v=20261220222533";
+import { GameUI } from "../game-ui.js?v=20261220231934";
+import { configured, sb, session, rpc, getProfiles, profileCache, serverNow, syncTime, loadMyProfile, onAuth, offlineNote } from "../supa.js?v=20261220231934";
+import { avatar, aiAvatar, esc, tcLabel, speed, resultText, toast, copyText, go, confirmBox } from "../ui.js?v=20261220231934";
+import { play } from "../sound.js?v=20261220231934";
 
 const LEVELS = { 1: "Débutant", 2: "Intermédiaire", 3: "Confirmé", 4: "Expert" };
 

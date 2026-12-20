@@ -1,8 +1,8 @@
 import { Chessground } from "chessground";
 import { Chess } from "chess.js";
-import { prefs, onPrefs } from "./prefs.js?v=20261220222533";
-import { play } from "./sound.js?v=20261220222533";
-import { esc, fmtClock, $ } from "./ui.js?v=20261220222533";
+import { prefs, onPrefs } from "./prefs.js?v=20261220231934";
+import { play } from "./sound.js?v=20261220231934";
+import { esc, fmtClock, $ } from "./ui.js?v=20261220231934";
 
 const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 const VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
@@ -96,10 +96,19 @@ export class GameUI {
 
   /* ---------- Coups ---------- */
   reset() {
-    this.chess = new Chess();
+    const fen = this.startFen || START;
+    this.chess = new Chess(fen);
     this.moves = [];
-    this.positions = [{ fen: START, turn: "white", check: false }];
+    this.positions = [{ fen, turn: this.turn, check: this.chess.inCheck(), lastMove: this.startLastMove }];
     this.ply = 0;
+  }
+
+  /** Position de départ libre (problèmes, études). lastMove : coup à surligner au départ. */
+  setStart(fen = START, lastMove) {
+    this.startFen = fen; this.startLastMove = lastMove;
+    this.result = null;
+    this.reset();
+    this.goTo(0, false);
   }
 
   get live() { return this.ply === this.moves.length; }
@@ -282,12 +291,17 @@ export class GameUI {
 
   renderMoves() {
     let h = "";
-    for (let i = 0; i < this.moves.length; i += 2) {
-      const a = this.positions[i + 1], b = this.positions[i + 2];
-      h += `<div class="mv-row"><span class="mv-n">${i / 2 + 1}</span>` +
-        `<button class="mv ${this.ply === i + 1 ? "active" : ""}" data-ply="${i + 1}">${esc(a.san)}</button>` +
-        (b ? `<button class="mv ${this.ply === i + 2 ? "active" : ""}" data-ply="${i + 2}">${esc(b.san)}</button>` : `<span class="mv empty"></span>`) +
-        `</div>`;
+    // numérotation à partir de la position de départ (qui peut être un coup des Noirs)
+    const [, side, , , , full] = (this.startFen || START).split(" ");
+    const btn = (ply) => `<button class="mv ${this.ply === ply ? "active" : ""}" data-ply="${ply}">${esc(this.positions[ply].san)}</button>`;
+    let ply = 1, num = +full || 1;
+    if (side === "b" && this.moves.length) {
+      h += `<div class="mv-row"><span class="mv-n">${num}</span><span class="mv empty">…</span>${btn(1)}</div>`;
+      ply = 2; num++;
+    }
+    for (; ply <= this.moves.length; ply += 2, num++) {
+      h += `<div class="mv-row"><span class="mv-n">${num}</span>${btn(ply)}` +
+        (ply + 1 <= this.moves.length ? btn(ply + 1) : `<span class="mv empty"></span>`) + `</div>`;
     }
     if (this.result) h += `<div class="mv-result">${esc(this.result)}</div>`;
     if (!this.moves.length && !this.result) h = `<div class="mv-empty">Aucun coup joué</div>`;
@@ -318,7 +332,7 @@ export class GameUI {
   }
 
   pgn(headers = {}) {
-    const c = new Chess();
+    const c = new Chess(this.startFen || START);
     for (const [k, v] of Object.entries(headers)) c.setHeader(k, String(v));
     for (const u of this.moves) c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
     return c.pgn();

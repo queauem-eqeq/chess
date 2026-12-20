@@ -13,6 +13,9 @@ Site d'échecs inspiré de lichess, hébergé sur GitHub Pages, avec une base Su
 - **Avantage matériel** : pièces prises et score (+3, etc.).
 - **Revoir les coups** : liste cliquable, boutons ⏮ ◀ ▶ ⏭, flèches du clavier, retournement du plateau.
 - Pré-coups, flèches de couleur (clic droit), sons, proposition de nulle, abandon, revanche, export PGN.
+- **Entraînement** :
+  - *Problèmes* : positions tirées de vraies parties, chargées en direct depuis l'API publique de lichess.org (16 thèmes, 3 niveaux), avec indice, solution, série et niveau « problèmes » gardés sur l'appareil, et problème du jour.
+  - *Ouvertures* : 3 866 lignes nommées (base lichess chess-openings, domaine public), noms en français, recherche, étude coup par coup et mode « rejouer de mémoire ».
 - **Comptes** : pseudo, e-mail et mot de passe, photo de profil, bio, mot de passe oublié.
 - **Classement Elo** : départ à 1500, facteur K 40 pendant les 30 premières parties puis 20.
 - **Profil** : statistiques, courbe Elo, historique des parties (y compris contre l'ordinateur).
@@ -50,6 +53,7 @@ Site d'échecs inspiré de lichess, hébergé sur GitHub Pages, avec une base Su
 | `js/pieces.js`, `pieces/` | Les 10 jeux de pièces (SVG) et leurs crédits |
 | `js/prefs.js` | Préférences, plateaux et palettes |
 | `js/supa.js` | Connexion Supabase, comptes, photos |
+| `js/views/training.js`, `puzzles.js`, `openings.js`, `js/training-data.js`, `data/ouvertures.tsv` | Section Entraînement |
 | `supabase/schema.sql` | Tables, sécurité, fonctions de jeu, calcul Elo |
 
 ## Sécurité
