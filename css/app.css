@@ -460,18 +460,10 @@ input[type=color]::-webkit-color-swatch { border: 0; }
   .block-head .label.dim { text-align: right; }
 }
 
-/* ---------- Application installée / plein écran ---------- */
-#fsBtn .fs-off, #fsBtn.is-fs .fs-on { display: none; }
-#fsBtn.is-fs .fs-off { display: block; }
-#installBtn { color: var(--accent); }
+/* ---------- Encoches et bords arrondis des téléphones ---------- */
 .topbar { padding-top: max(12px, env(safe-area-inset-top)); padding-left: max(24px, env(safe-area-inset-left)); padding-right: max(24px, env(safe-area-inset-right)); }
 .footer { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
 @media (max-width: 600px) { .topbar { padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); } }
-.standalone .footer { display: none; }
-.standalone body, :fullscreen body { overscroll-behavior: none; }
-.standalone .board-box, :fullscreen .board-box { touch-action: none; }
-.app-box { display: flex; flex-direction: column; gap: 12px; }
-.app-box ol { margin: 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
 
 /* ---------- Écran d'accueil sans compte ---------- */
 .logged-out .topnav, .logged-out .topright a[href="#/reglages"], .logged-out #userSlot { display: none; }
@@ -479,3 +471,8 @@ input[type=color]::-webkit-color-swatch { border: 0; }
 .auth-art { display: flex; align-items: flex-end; padding: 24px; position: relative; }
 .auth-art .auth-art-title { background: var(--bg); padding: 14px 16px; border: 1px solid var(--line2); font: 400 clamp(40px, 6vw, 72px)/.88 var(--display); text-transform: uppercase; }
 @media (max-width: 760px) { .auth-art .auth-art-title { display: none; } }
+
+/* ---------- Bouton plein écran ---------- */
+#fsBtn .fs-off, #fsBtn.is-fs .fs-on { display: none; }
+#fsBtn.is-fs .fs-off { display: block; }
+:fullscreen body { overscroll-behavior: none; }

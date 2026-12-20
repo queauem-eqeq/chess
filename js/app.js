@@ -1,7 +1,6 @@
 import { applyPrefs } from "./prefs.js";
 import { initSupabase, onAuth, session, configured } from "./supa.js";
 import { avatar, esc, $ } from "./ui.js";
-import { onPwa, canInstall, install, toggleFullscreen, fullscreenSupported, isFullscreen } from "./pwa.js";
 
 applyPrefs();
 
@@ -69,18 +68,28 @@ function renderUser() {
   }
 }
 
-function renderPwa() {
-  $("#installBtn").classList.toggle("hidden", !canInstall());
-  const fs = $("#fsBtn");
-  const appFs = matchMedia("(display-mode: fullscreen)").matches && !isFullscreen(); // déjà en plein écran (application installée)
-  fs.classList.toggle("hidden", !fullscreenSupported() || appFs);
-  fs.classList.toggle("is-fs", isFullscreen());
-  fs.title = isFullscreen() ? "Quitter le plein écran" : "Plein écran";
+/* ---------- Plein écran ---------- */
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+function renderFs() {
+  const b = $("#fsBtn");
+  const ok = document.fullscreenEnabled || document.webkitFullscreenEnabled; // absent sur iPhone
+  b.classList.toggle("hidden", !ok);
+  b.classList.toggle("is-fs", !!fsEl());
+  b.title = b.ariaLabel = fsEl() ? "Quitter le plein écran" : "Plein écran";
 }
-$("#installBtn").onclick = install;
-$("#fsBtn").onclick = toggleFullscreen;
-onPwa(renderPwa);
-renderPwa();
+$("#fsBtn").onclick = async () => {
+  try {
+    if (fsEl()) await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else { const el = document.documentElement; await (el.requestFullscreen || el.webkitRequestFullscreen).call(el, { navigationUI: "hide" }); }
+  } catch (e) { console.warn("Plein écran indisponible", e); }
+};
+document.addEventListener("fullscreenchange", renderFs);
+document.addEventListener("webkitfullscreenchange", renderFs);
+renderFs();
+
+// L'application installable a été retirée : on désinstalle l'ancien service worker et son cache
+if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.unregister())).catch(() => {});
+if (window.caches) caches.keys().then((ks) => ks.forEach((k) => caches.delete(k))).catch(() => {});
 
 addEventListener("hashchange", route);
 let wasIn = null;
