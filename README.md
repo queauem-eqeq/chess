@@ -20,7 +20,7 @@ Site d'échecs inspiré de lichess, hébergé sur GitHub Pages, avec une base Su
 - **Application installable (PWA)** : icône sur l'écran d'accueil, lancement en plein écran sans barre du navigateur, fonctionnement hors connexion pour les parties contre l'ordinateur et sur le même écran. Un bouton plein écran est aussi disponible dans la barre du haut.
 - Taille des cases fixe : 64 px sur ordinateur, 46 px sur mobile.
 
-Sans configuration Supabase, le site fonctionne déjà pour les parties contre l'ordinateur et sur le même écran.
+**Un compte est obligatoire pour entrer** : sans connexion, toutes les pages renvoient vers la connexion ou l'inscription (pseudo, e-mail, mot de passe). Un lien d'invitation ouvert sans compte mène à l'inscription, puis à la partie.
 
 ## Mise en route de Supabase (environ 10 minutes)
 

@@ -34,6 +34,12 @@ async function route() {
   const root = $("#view");
   try { cleanup?.(); } catch {}
   cleanup = null;
+  // Compte obligatoire : sans connexion, toutes les pages mènent à la connexion / inscription
+  if (configured && !session.user && found?.nav !== "auth") {
+    if (path && path !== "/") sessionStorage.setItem("returnTo", "#" + raw);
+    location.replace("#/connexion");
+    return;
+  }
   document.querySelectorAll(".topnav a").forEach((a) => a.classList.toggle("active", a.dataset.nav === found?.nav));
   if (!found) { root.innerHTML = `<div class="page narrow"><h1 class="display">404</h1><p>Cette page n'existe pas.</p><a class="btn" href="#/">Retour</a></div>`; return; }
   root.innerHTML = `<div class="page loading"><span class="spinner"></span></div>`;
@@ -51,6 +57,7 @@ async function route() {
 }
 
 function renderUser() {
+  document.documentElement.classList.toggle("logged-out", configured && !session.user);
   const slot = $("#userSlot");
   if (!configured) { slot.innerHTML = ""; return; }
   if (session.profile) {
@@ -76,10 +83,18 @@ onPwa(renderPwa);
 renderPwa();
 
 addEventListener("hashchange", route);
-onAuth(renderUser);
+let wasIn = null;
+onAuth(() => {
+  renderUser();
+  const isIn = !!session.user;
+  // Déconnexion (ou session expirée) : retour immédiat à l'écran de connexion
+  if (wasIn && !isIn) route();
+  wasIn = isIn;
+});
 
 (async () => {
   try { await initSupabase(); } catch (e) { console.error("Supabase :", e); }
+  wasIn = !!session.user;
   renderUser();
   route();
 })();

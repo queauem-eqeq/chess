@@ -24,10 +24,11 @@ export async function render(root, { tab }) {
 
   const login = tab === "connexion";
   root.innerHTML = `<div class="page auth">
-    <div class="auth-art checker" aria-hidden="true"></div>
+    <div class="auth-art checker" aria-hidden="true"><div class="auth-art-title">Échecs<br>en ligne</div></div>
     <div class="auth-card">
       <div class="tabs"><a href="#/connexion" class="${login ? "active" : ""}">Connexion</a><a href="#/inscription" class="${login ? "" : "active"}">Créer un compte</a></div>
-      <h1 class="display sm">${login ? "Bon retour" : "Rejoindre"}</h1>
+      <h1 class="display sm">${login ? "Bon retour" : "Créer mon profil"}</h1>
+      <p class="auth-intro">${login ? "Connectez-vous pour accéder au jeu." : "Un profil joueur est nécessaire pour jouer : il garde votre classement, vos parties et vos réglages."}</p>
       <form class="form" autocomplete="on">
         ${login ? "" : `<label class="field"><span class="label">Pseudo</span><input name="username" required pattern="[A-Za-z0-9_\\-]{3,20}" maxlength="20" autocomplete="username" placeholder="3 à 20 caractères"><small class="muted">Lettres, chiffres, tiret et tiret bas. Visible par les autres joueurs.</small></label>`}
         <label class="field"><span class="label">E-mail</span><input name="email" type="email" required autocomplete="email"></label>
