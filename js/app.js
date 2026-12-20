@@ -1,19 +1,19 @@
-import { applyPrefs } from "./prefs.js?v=20261220175542";
-import { initSupabase, onAuth, session, configured } from "./supa.js?v=20261220175542";
-import { avatar, esc, $ } from "./ui.js?v=20261220175542";
+import { applyPrefs } from "./prefs.js?v=20261220180908";
+import { initSupabase, onAuth, session, configured } from "./supa.js?v=20261220180908";
+import { avatar, esc, $ } from "./ui.js?v=20261220180908";
 
 applyPrefs();
 
 const routes = [
-  [/^\/?$/, () => import("./views/home.js?v=20261220175542"), "home"],
-  [/^\/game\/([0-9a-f-]{36})$/, () => import("./views/game.js?v=20261220175542"), "home", (m) => ({ id: m[1] })],
-  [/^\/join\/([A-Za-z0-9]{4,12})$/, () => import("./views/join.js?v=20261220175542"), "home", (m) => ({ code: m[1] })],
-  [/^\/play\/(ai|local)$/, () => import("./views/local.js?v=20261220175542"), "home", (m) => ({ mode: m[1] })],
-  [/^\/@\/([A-Za-z0-9_-]{3,20})$/, () => import("./views/profile.js?v=20261220175542"), "profil", (m) => ({ username: m[1] })],
-  [/^\/classement$/, () => import("./views/leaderboard.js?v=20261220175542"), "classement"],
-  [/^\/reglages$/, () => import("./views/settings.js?v=20261220175542"), "reglages"],
-  [/^\/(connexion|inscription)$/, () => import("./views/auth.js?v=20261220175542"), "auth", (m) => ({ tab: m[1] })],
-  [/^\/reset$/, () => import("./views/auth.js?v=20261220175542"), "auth", () => ({ tab: "reset" })],
+  [/^\/?$/, () => import("./views/home.js?v=20261220180908"), "home"],
+  [/^\/game\/([0-9a-f-]{36})$/, () => import("./views/game.js?v=20261220180908"), "home", (m) => ({ id: m[1] })],
+  [/^\/join\/([A-Za-z0-9]{4,12})$/, () => import("./views/join.js?v=20261220180908"), "home", (m) => ({ code: m[1] })],
+  [/^\/play\/(ai|local)$/, () => import("./views/local.js?v=20261220180908"), "home", (m) => ({ mode: m[1] })],
+  [/^\/@\/([A-Za-z0-9_-]{3,20})$/, () => import("./views/profile.js?v=20261220180908"), "profil", (m) => ({ username: m[1] })],
+  [/^\/classement$/, () => import("./views/leaderboard.js?v=20261220180908"), "classement"],
+  [/^\/reglages$/, () => import("./views/settings.js?v=20261220180908"), "reglages"],
+  [/^\/(connexion|inscription)$/, () => import("./views/auth.js?v=20261220180908"), "auth", (m) => ({ tab: m[1] })],
+  [/^\/reset$/, () => import("./views/auth.js?v=20261220180908"), "auth", () => ({ tab: "reset" })],
 ];
 
 let cleanup = null, navId = 0;

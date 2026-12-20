@@ -1,5 +1,5 @@
-import { configured, sb, session, getProfiles, offlineNote } from "../supa.js?v=20261220175542";
-import { avatar, aiAvatar, esc, tcLabel, speed, timeAgo, TERMINATIONS } from "../ui.js?v=20261220175542";
+import { configured, sb, session, getProfiles, offlineNote } from "../supa.js?v=20261220180908";
+import { avatar, aiAvatar, esc, tcLabel, speed, timeAgo, TERMINATIONS } from "../ui.js?v=20261220180908";
 
 const PAGE = 20;
 

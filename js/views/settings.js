@@ -1,14 +1,16 @@
 import { Chessground } from "chessground";
-import { prefs, setPrefs, BOARDS, PIECE_COLORS, ACCENTS, DEFAULTS, boardSvg } from "../prefs.js?v=20261220175542";
-import { PIECE_SETS, pieceSvg, svgUrl } from "../pieces.js?v=20261220175542";
-import { configured, sb, session, loadMyProfile, uploadAvatar, signOut, updatePassword, onAuth, rpc, offlineNote } from "../supa.js?v=20261220175542";
-import { avatar, esc, toast, go, confirmBox, passwordToggles } from "../ui.js?v=20261220175542";
+import { prefs, setPrefs, BOARDS, PIECE_COLORS, ACCENTS, DEFAULTS, boardSvg } from "../prefs.js?v=20261220180908";
+import { PIECE_SETS, pieceSvg, svgUrl } from "../pieces.js?v=20261220180908";
+import { configured, sb, session, loadMyProfile, uploadAvatar, signOut, updatePassword, onAuth, rpc, offlineNote } from "../supa.js?v=20261220180908";
+import { avatar, esc, toast, go, confirmBox, passwordToggles } from "../ui.js?v=20261220180908";
 
 const SAMPLE = "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 3 5";
 
 export async function render(root) {
   root.innerHTML = `<div class="page settings">
-    <div class="page-head"><p class="label">Préférences</p><h1 class="display">Réglages</h1></div>
+    <div class="page-head"><p class="label">Compte et préférences</p><h1 class="display">Réglages</h1></div>
+    <section class="block account-top" id="account"></section>
+    <h2 class="section-title">Apparence et jeu</h2>
     <div class="settings-grid">
       <div class="preview-col">
         <div class="preview-board cg-wrap"></div>
@@ -51,7 +53,6 @@ export async function render(root) {
           </div>
           <button class="btn ghost sm" id="resetPrefs">Réinitialiser l'apparence</button>
         </section>
-        <section class="block" id="account"></section>
       </div>
     </div></div>`;
 
@@ -117,20 +118,24 @@ export async function render(root) {
     const p = session.profile;
     if (!p) { acc.innerHTML = `<h2 class="label">Compte</h2><p class="muted small">Connectez-vous pour retrouver vos réglages sur tous vos appareils.</p><div class="row"><a class="btn primary" href="#/connexion">Connexion</a><a class="btn" href="#/inscription">Créer un compte</a></div>`; return; }
     acc.innerHTML = `<h2 class="label">Compte</h2>
-      <div class="account-photo">${avatar(p, 88, "xl")}<div>
-        <label class="btn sm">Changer la photo<input type="file" accept="image/*" id="photo" hidden></label>
-        ${p.avatar_url ? `<button class="btn ghost sm" id="rmPhoto">Retirer</button>` : ""}
-        <p class="muted small">JPG ou PNG, recadrée en carré.</p></div></div>
-      <form class="form" id="profForm">
-        <label class="field"><span class="label">Pseudo</span><input name="username" value="${esc(p.username)}" required pattern="[A-Za-z0-9_\\-]{3,20}" maxlength="20"></label>
-        <label class="field"><span class="label">Bio</span><textarea name="bio" maxlength="300" rows="3" placeholder="Ouverture favorite, club, ville…">${esc(p.bio || "")}</textarea></label>
-        <button class="btn primary">Enregistrer le profil</button>
-      </form>
-      <form class="form" id="pwForm">
-        <label class="field"><span class="label">Nouveau mot de passe</span><input name="pw" type="password" minlength="6" autocomplete="new-password" required></label>
-        <button class="btn">Changer le mot de passe</button>
-      </form>
-      <div class="row"><a class="btn ghost" href="#/@/${esc(p.username)}">Voir mon profil</a><button class="btn ghost" id="logout">Se déconnecter</button></div>`;
+      <div class="account-grid">
+        <div class="account-photo">${avatar(p, 120, "xl")}<div>
+          <label class="btn sm">Changer la photo<input type="file" accept="image/*" id="photo" hidden></label>
+          ${p.avatar_url ? `<button class="btn ghost sm" id="rmPhoto">Retirer</button>` : ""}
+          <p class="muted small">JPG ou PNG, recadrée en carré.</p></div></div>
+        <form class="form" id="profForm">
+          <label class="field"><span class="label">Pseudo</span><input name="username" value="${esc(p.username)}" required pattern="[A-Za-z0-9_\\-]{3,20}" maxlength="20"></label>
+          <label class="field"><span class="label">Bio</span><textarea name="bio" maxlength="300" rows="3" placeholder="Ouverture favorite, club, ville…">${esc(p.bio || "")}</textarea></label>
+          <button class="btn primary">Enregistrer le profil</button>
+        </form>
+        <div class="account-side">
+          <form class="form" id="pwForm">
+            <label class="field"><span class="label">Nouveau mot de passe</span><input name="pw" type="password" minlength="6" autocomplete="new-password" required></label>
+            <button class="btn">Changer le mot de passe</button>
+          </form>
+          <div class="row"><a class="btn ghost" href="#/@/${esc(p.username)}">Voir mon profil</a><button class="btn ghost" id="logout">Se déconnecter</button></div>
+        </div>
+      </div>`;
     passwordToggles(acc);
     $("#photo").onchange = async (e) => {
       const f = e.target.files[0]; if (!f) return;

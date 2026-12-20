@@ -1,5 +1,5 @@
-import { configured, session, signIn, signUp, resetPassword, updatePassword } from "../supa.js?v=20261220175542";
-import { esc, toast, go, passwordToggles } from "../ui.js?v=20261220175542";
+import { configured, session, signIn, signUp, resetPassword, updatePassword } from "../supa.js?v=20261220180908";
+import { esc, toast, go, passwordToggles } from "../ui.js?v=20261220180908";
 
 export async function render(root, { tab }) {
   if (!configured) {
