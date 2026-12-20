@@ -328,7 +328,7 @@ a.pname:hover { text-decoration: underline; }
 
 /* Panneau latéral */
 .side-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
-.moves { flex: 1; min-height: 120px; overflow: auto; font-size: 14px; counter-reset: none; }
+.moves { position: relative; flex: 1; min-height: 120px; overflow: auto; overflow-anchor: none; font-size: 14px; counter-reset: none; }
 .mv-row { display: grid; grid-template-columns: 34px 1fr 1fr; }
 .mv-row:nth-child(odd) { background: rgba(233, 226, 216, .025); }
 .mv-n { font: 500 12px var(--mono); color: var(--dim); padding: 6px 0 0 6px; }
@@ -551,3 +551,8 @@ input[type=color]::-webkit-color-swatch { border: 0; }
 @media (max-width: 1320px) { .op-layout { grid-template-columns: 1fr; } .op-list { position: static; max-height: none; } .op-results { max-height: 60vh; } .op-board .game-layout { justify-content: center; } }
 @media (max-width: 480px) { .topnav { gap: 10px; } .topnav a { font-size: 11px; letter-spacing: .06em; } }
 .openings-page .viewing-past .board-box::after { display: none; }
+
+/* Plateau parfaitement fixe pendant la partie */
+.board-col { contain: layout; }
+.pbar { overflow: hidden; }
+.pinfo, .pmat { min-height: 0; }

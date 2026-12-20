@@ -1,8 +1,8 @@
 import { Chessground } from "chessground";
 import { Chess } from "chess.js";
-import { prefs, onPrefs } from "./prefs.js?v=20261220231934";
-import { play } from "./sound.js?v=20261220231934";
-import { esc, fmtClock, $ } from "./ui.js?v=20261220231934";
+import { prefs, onPrefs } from "./prefs.js?v=20261220234727";
+import { play } from "./sound.js?v=20261220234727";
+import { esc, fmtClock, $ } from "./ui.js?v=20261220234727";
 
 const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 const VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
@@ -136,6 +136,7 @@ export class GameUI {
     if (i < this.moves.length) { this.reset(); i = 0; rebuilt = true; }
     const added = ucis.length - i;
     for (let k = i; k < ucis.length; k++) if (!this.apply(ucis[k])) break;
+    if (added === 0 && !rebuilt) return 0;   // rien de neuf : ne pas toucher au plateau (sélection, glisser en cours)
     if (wasLive || rebuilt) {
       this.goTo(this.moves.length);
       if (added > 0 && !rebuilt) this.soundFor(this.positions.at(-1));
@@ -214,12 +215,16 @@ export class GameUI {
     else if (k === "flip") this.setOrientation(this.orientation === "white" ? "black" : "white");
   }
 
-  setMovable(color) { this.movable = color; this.goTo(this.ply, false); }
+  setMovable(color) { if (color === this.movable) return; this.movable = color; this.goTo(this.ply, false); }
   setResult(r) { this.result = r; this.cg.cancelPremove(); this.goTo(this.ply, false); }
   setOrientation(o) { this.orientation = o; this.cg.set({ orientation: o }); this.renderAll(); }
 
   /* ---------- Joueurs, matériel, pendules ---------- */
-  setPlayers(p) { this.players = p; this.renderPlayers(); }
+  setPlayers(p) {
+    const key = JSON.stringify(p);
+    if (key === this.playersKey) return;
+    this.playersKey = key; this.players = p; this.renderPlayers();
+  }
 
   /** clock = { white, black, running: 'white'|'black'|null, at: Date.now() du relevé } ou null */
   setClock(c) { this.clock = c; if (c) this.flagged = {}; this.renderClocks(); }
@@ -306,9 +311,12 @@ export class GameUI {
     if (this.result) h += `<div class="mv-result">${esc(this.result)}</div>`;
     if (!this.moves.length && !this.result) h = `<div class="mv-empty">Aucun coup joué</div>`;
     this.el.moves.innerHTML = h;
-    const act = this.el.moves.querySelector(".mv.active");
-    if (act) act.scrollIntoView({ block: "nearest", inline: "nearest" });
-    else if (this.live) this.el.moves.scrollTop = this.el.moves.scrollHeight;
+    const box = this.el.moves, act = box.querySelector(".mv.active");
+    if (act) {
+      const top = act.offsetTop, bottom = top + act.offsetHeight;
+      if (top < box.scrollTop) box.scrollTop = top - 4;
+      else if (bottom > box.scrollTop + box.clientHeight) box.scrollTop = bottom - box.clientHeight + 4;
+    } else if (this.live) box.scrollTop = box.scrollHeight;
     this.root.querySelectorAll(".nav-btn").forEach((b) => {
       const k = b.dataset.nav;
       b.disabled = (k === "first" || k === "prev") ? this.ply === 0 : (k === "next" || k === "last") ? this.live : false;

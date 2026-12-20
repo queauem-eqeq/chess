@@ -1,7 +1,7 @@
-import { GameUI } from "../game-ui.js?v=20261220231934";
-import { configured, sb, session, rpc, getProfiles, profileCache, serverNow, syncTime, loadMyProfile, onAuth, offlineNote } from "../supa.js?v=20261220231934";
-import { avatar, aiAvatar, esc, tcLabel, speed, resultText, toast, copyText, go, confirmBox } from "../ui.js?v=20261220231934";
-import { play } from "../sound.js?v=20261220231934";
+import { GameUI } from "../game-ui.js?v=20261220234727";
+import { configured, sb, session, rpc, getProfiles, profileCache, serverNow, syncTime, loadMyProfile, onAuth, offlineNote } from "../supa.js?v=20261220234727";
+import { avatar, aiAvatar, esc, tcLabel, speed, resultText, toast, copyText, go, confirmBox } from "../ui.js?v=20261220234727";
+import { play } from "../sound.js?v=20261220234727";
 
 const LEVELS = { 1: "Débutant", 2: "Intermédiaire", 3: "Confirmé", 4: "Expert" };
 
@@ -32,9 +32,15 @@ export async function render(root, { id }) {
     await apply(data);
   }
 
-  async function apply(row) {
+  let lastSig = "";
+  const sig = (r) => [r.status, r.moves.length, r.white, r.black, r.white_ms, r.black_ms, r.last_move_at, r.draw_offer, r.rematch_id, r.result].join("|");
+  async function apply(row, force = false) {
     if (destroyed) return;
     if (g && row.moves.length < g.moves.length && row.status === g.status) return; // ancienne version
+    // rafraîchissement sans changement (toutes les 8 s, présence…) : on ne redessine rien
+    const s = sig(row);
+    if (!force && s === lastSig) return;
+    lastSig = s;
     const prevStatus = g?.status;
     const changedPlayers = !g || g.white !== row.white || g.black !== row.black || (prevStatus !== row.status && row.status === "finished");
     g = row;
@@ -216,7 +222,7 @@ export async function render(root, { id }) {
   }, 500);
   const onVis = () => { if (!document.hidden) { document.title = "Échèquémat — échecs en ligne"; load(); } };
   document.addEventListener("visibilitychange", onVis);
-  const offAuth = onAuth(() => g && apply(g));
+  const offAuth = onAuth(() => g && apply(g, true));
 
   return () => {
     destroyed = true;
