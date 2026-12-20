@@ -1,5 +1,5 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
-import { setPrefs, prefsForProfile, onPrefs } from "./prefs.js";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=20261220175136";
+import { setPrefs, prefsForProfile, onPrefs } from "./prefs.js?v=20261220175136";
 
 export const configured = !!(SUPABASE_URL && SUPABASE_ANON_KEY && !SUPABASE_URL.includes("VOTRE"));
 export let sb = null;

@@ -1,8 +1,8 @@
 import { Chessground } from "chessground";
-import { prefs, setPrefs, BOARDS, PIECE_COLORS, ACCENTS, DEFAULTS, boardSvg } from "../prefs.js";
-import { PIECE_SETS, pieceSvg, svgUrl } from "../pieces.js";
-import { configured, sb, session, loadMyProfile, uploadAvatar, signOut, updatePassword, onAuth, rpc } from "../supa.js";
-import { avatar, esc, toast, go, confirmBox, passwordToggles } from "../ui.js";
+import { prefs, setPrefs, BOARDS, PIECE_COLORS, ACCENTS, DEFAULTS, boardSvg } from "../prefs.js?v=20261220175136";
+import { PIECE_SETS, pieceSvg, svgUrl } from "../pieces.js?v=20261220175136";
+import { configured, sb, session, loadMyProfile, uploadAvatar, signOut, updatePassword, onAuth, rpc } from "../supa.js?v=20261220175136";
+import { avatar, esc, toast, go, confirmBox, passwordToggles } from "../ui.js?v=20261220175136";
 
 const SAMPLE = "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 3 5";
 

@@ -62,3 +62,7 @@ Site d'échecs inspiré de lichess, hébergé sur GitHub Pages, avec une base Su
 ## Licences
 
 Le plateau vient de [chessground](https://github.com/lichess-org/chessground) (GPL-3.0) et les pièces « Classique » de cburnett (GPLv2+). Les règles sont gérées par [chess.js](https://github.com/jhlywa/chess.js) (BSD-2). Les jeux Minimal, Pixel et Lettres ont été dessinés pour ce projet.
+
+## Publier une mise à jour
+
+Avant chaque publication, lancez `python3 outils/version.py` : il ajoute un numéro de version aux fichiers JS et CSS pour que les navigateurs chargent tout de suite la nouvelle version.

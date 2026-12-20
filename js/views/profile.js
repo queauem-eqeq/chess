@@ -1,5 +1,5 @@
-import { configured, sb, session, getProfiles } from "../supa.js";
-import { avatar, aiAvatar, esc, tcLabel, speed, timeAgo, TERMINATIONS } from "../ui.js";
+import { configured, sb, session, getProfiles } from "../supa.js?v=20261220175136";
+import { avatar, aiAvatar, esc, tcLabel, speed, timeAgo, TERMINATIONS } from "../ui.js?v=20261220175136";
 
 const PAGE = 20;
 
@@ -17,9 +17,11 @@ export async function render(root, { username }) {
       <div class="profile-id">
         <p class="label">Joueur${me ? " · votre profil" : ""}</p>
         <h1 class="display">${esc(p.username)}</h1>
-        ${p.bio ? `<p class="bio">${esc(p.bio)}</p>` : ""}
-        <p class="label dim">Membre depuis ${new Date(p.created_at).toLocaleDateString("fr-FR", { month: "long", year: "numeric" })}</p>
-        ${me ? `<a class="btn sm" href="#/reglages">Modifier le profil</a>` : ""}
+        <div class="profile-meta">
+          ${p.bio ? `<p class="bio">${esc(p.bio)}</p>` : ""}
+          <p class="label dim">Membre depuis ${new Date(p.created_at).toLocaleDateString("fr-FR", { month: "long", year: "numeric" })}</p>
+          ${me ? `<a class="btn sm" href="#/reglages">Modifier le profil</a>` : ""}
+        </div>
       </div>
       <div class="profile-rating"><span class="label">Elo</span><span class="rating-big">${p.rating}</span></div>
     </section>

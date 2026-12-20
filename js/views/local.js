@@ -1,7 +1,7 @@
-import { GameUI } from "../game-ui.js";
-import { session, rpc, configured } from "../supa.js";
-import { avatar, aiAvatar, esc, tcLabel, speed, resultText, toast, copyText, go, confirmBox } from "../ui.js";
-import { play } from "../sound.js";
+import { GameUI } from "../game-ui.js?v=20261220175136";
+import { session, rpc, configured } from "../supa.js?v=20261220175136";
+import { avatar, aiAvatar, esc, tcLabel, speed, resultText, toast, copyText, go, confirmBox } from "../ui.js?v=20261220175136";
+import { play } from "../sound.js?v=20261220175136";
 
 const LEVELS = { 1: "Débutant", 2: "Intermédiaire", 3: "Confirmé", 4: "Expert" };
 
@@ -36,7 +36,9 @@ export async function render(root, { mode, query }) {
   let worker = null;
   if (ai) {
     const chessUrl = import.meta.resolve("chess.js");
-    worker = new Worker(new URL("../engine-worker.js", import.meta.url).href + "?chess=" + encodeURIComponent(chessUrl), { type: "module" });
+    const wurl = new URL("../engine-worker.js?v=20261220175136", import.meta.url);
+    wurl.searchParams.set("chess", chessUrl);
+    worker = new Worker(wurl.href, { type: "module" });
     worker.onmessage = (e) => {
       const { id, uci } = e.data;
       if (id !== reqId || over || !uci) return;

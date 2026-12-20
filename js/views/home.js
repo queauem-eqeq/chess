@@ -1,5 +1,5 @@
-import { configured, session, sb, rpc, getProfiles, onAuth } from "../supa.js";
-import { esc, avatar, tcLabel, speed, modal, toast, go, MINUTES, INCREMENTS, QUICK, $, timeAgo } from "../ui.js";
+import { configured, session, sb, rpc, getProfiles, onAuth } from "../supa.js?v=20261220175136";
+import { esc, avatar, tcLabel, speed, modal, toast, go, MINUTES, INCREMENTS, QUICK, $, timeAgo } from "../ui.js?v=20261220175136";
 
 const LEVELS = { 1: "Débutant", 2: "Intermédiaire", 3: "Confirmé", 4: "Expert" };
 
