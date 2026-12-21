@@ -1,5 +1,5 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY, SITE_URL } from "./config.js?v=20261220234727";
-import { setPrefs, prefsForProfile, onPrefs } from "./prefs.js?v=20261220234727";
+import { SUPABASE_URL, SUPABASE_ANON_KEY, SITE_URL } from "./config.js?v=20261221155124";
+import { setPrefs, prefsForProfile, onPrefs } from "./prefs.js?v=20261221155124";
 
 export const configured = !!(SUPABASE_URL && SUPABASE_ANON_KEY && !SUPABASE_URL.includes("VOTRE"));
 export let sb = null;
@@ -34,6 +34,8 @@ export async function initSupabase() {
     emit();
   });
   syncTime().catch(() => {});
+  joinPresence();
+  onAuth(joinPresence);
   // Sauvegarde des préférences sur le profil (avec un petit délai)
   let t;
   onPrefs((_, sync) => {
@@ -144,4 +146,23 @@ function trAuth(m) {
   if (/rate limit/i.test(m)) return "Trop de tentatives, réessayez dans quelques minutes.";
   if (/Database error saving new user/i.test(m)) return "Pseudo invalide ou déjà pris (3 à 20 caractères : lettres, chiffres, - et _).";
   return m;
+}
+
+/* ---------- Présence : joueurs connectés en ce moment ---------- */
+export const onlineIds = new Set();
+const presenceListeners = new Set();
+export const onPresence = (fn) => (presenceListeners.add(fn), () => presenceListeners.delete(fn));
+let presenceCh = null, presenceKey = null;
+function joinPresence() {
+  const key = session.user?.id || null;
+  if (!sb || key === presenceKey) return;
+  if (presenceCh) { sb.removeChannel(presenceCh); presenceCh = null; }
+  presenceKey = key;
+  presenceCh = sb.channel("presence-site", { config: { presence: { key: key || "visiteur-" + Math.random().toString(36).slice(2) } } })
+    .on("presence", { event: "sync" }, () => {
+      onlineIds.clear();
+      for (const k of Object.keys(presenceCh.presenceState())) if (!k.startsWith("visiteur-")) onlineIds.add(k);
+      presenceListeners.forEach((fn) => fn(onlineIds));
+    })
+    .subscribe(async (st) => { if (st === "SUBSCRIBED" && key) await presenceCh.track({ at: Date.now() }); });
 }

@@ -1,4 +1,4 @@
-import { prefs } from "./prefs.js?v=20261220234727";
+import { prefs } from "./prefs.js?v=20261221155124";
 
 let ctx = null;
 const ac = () => (ctx ||= new (window.AudioContext || window.webkitAudioContext)());
