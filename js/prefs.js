@@ -1,18 +1,29 @@
-import { pieceCss, PIECE_SETS, DEFAULT_SET } from "./pieces.js?v=20261221155513";
+import { pieceCss, PIECE_SETS, DEFAULT_SET } from "./pieces.js?v=20261221160022";
 
-/* Plateaux : couleur claire, couleur foncée, motif éventuel des cases foncées */
+/* Plateaux : couleur claire, couleur foncée, motif éventuel des cases foncées.
+   « classique » = couleurs reconnues (sites de référence, plateaux de club) ; « affiche » = style du site. */
 export const BOARDS = {
-  pierre:    { name: "Pierre",        light: "#e9e2d8", dark: "#9d9284" },
-  affiche:   { name: "Affiche",       light: "#e9e2d8", dark: "#1b1a18" },
-  hachure:   { name: "Hachuré",       light: "#ece8e1", dark: "#2a2826", pattern: "hatch" },
-  rouge:     { name: "Rouge",         light: "#f6eedc", dark: "#d4432f" },
-  sable:     { name: "Sable",         light: "#e1d4c4", dark: "#2f2d2b" },
-  pixel:     { name: "Pixel",         light: "#a3a2a6", dark: "#626166" },
-  olive:     { name: "Olive",         light: "#f1ece0", dark: "#7c8a6c" },
-  turquoise: { name: "Turquoise",     light: "#ffffff", dark: "#1fc8b4" },
-  ardoise:   { name: "Ardoise",       light: "#e4e9f2", dark: "#8296c6" },
-  bois:      { name: "Bois",          light: "#f0d9b5", dark: "#b58863" },
-  contraste: { name: "Noir & blanc",  light: "#ffffff", dark: "#000000" },
+  brun:      { group: "classique", name: "Brun",            desc: "lichess",              light: "#f0d9b5", dark: "#b58863" },
+  vert:      { group: "classique", name: "Vert",            desc: "chess.com",            light: "#eeeed2", dark: "#769656" },
+  bleu:      { group: "classique", name: "Bleu gris",       desc: "lichess",              light: "#dee3e6", dark: "#8ca2ad" },
+  marine:    { group: "classique", name: "Bleu",            desc: "chess.com",            light: "#eae9d2", dark: "#4b7399" },
+  tournoi:   { group: "classique", name: "Tournoi",         desc: "Vinyle vert de club",  light: "#ebece8", dark: "#316549" },
+  noyer:     { group: "classique", name: "Érable & noyer",  desc: "Plateau en bois",      light: "#e8c99a", dark: "#8b5a2b" },
+  ivoire:    { group: "classique", name: "Ivoire & ébène",  desc: "Marqueterie",          light: "#efe6d2", dark: "#3b3330" },
+  violet:    { group: "classique", name: "Violet",          desc: "chess.com",            light: "#efeff0", dark: "#8877b7" },
+  ic:        { group: "classique", name: "Olive pâle",      desc: "Internet Chess Club",  light: "#ececec", dark: "#c1c18e" },
+  gris:      { group: "classique", name: "Gris",            desc: "Neutre",               light: "#dcdcdc", dark: "#a2a2a2" },
+
+  pierre:    { group: "affiche", name: "Pierre",        light: "#e9e2d8", dark: "#9d9284" },
+  affiche:   { group: "affiche", name: "Affiche",       light: "#e9e2d8", dark: "#1b1a18" },
+  hachure:   { group: "affiche", name: "Hachuré",       light: "#ece8e1", dark: "#2a2826", pattern: "hatch" },
+  rouge:     { group: "affiche", name: "Rouge",         light: "#f6eedc", dark: "#d4432f" },
+  sable:     { group: "affiche", name: "Sable",         light: "#e1d4c4", dark: "#2f2d2b" },
+  pixel:     { group: "affiche", name: "Gris acier",    light: "#a3a2a6", dark: "#626166" },
+  olive:     { group: "affiche", name: "Olive",         light: "#f1ece0", dark: "#7c8a6c" },
+  turquoise: { group: "affiche", name: "Turquoise",     light: "#ffffff", dark: "#1fc8b4" },
+  ardoise:   { group: "affiche", name: "Ardoise",       light: "#e4e9f2", dark: "#8296c6" },
+  contraste: { group: "affiche", name: "Noir & blanc",  light: "#ffffff", dark: "#000000" },
 };
 
 /* Couleurs de pièces : remplissage / trait pour chaque camp.
@@ -94,6 +105,7 @@ export function applyPrefs() {
   const p = prefs;
   if (!PIECE_SETS[p.pieceSet]) p.pieceSet = DEFAULT_SET;   // anciens jeux (Minimal, Lettres…) retirés
   if (p.pieceColors === "classique") p.pieceColors = "origine";
+  if (p.board === "bois") p.board = "brun";              // ancien nom du plateau brun
   applyPieceFilters(p);
   const board = `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(boardSvg(p.boardLight, p.boardDark, p.boardPattern))}")`;
   const accentInk = lum(p.accent) > 0.6 ? "#111" : "#fff";

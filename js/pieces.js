@@ -14,7 +14,9 @@ export const PIECE_SETS = {
   maestro:      { name: "Maestro",     desc: "Classique raffiné, contemporain",          author: "sadsnake1",                license: "CC BY-NC-SA 4.0" },
   chessnut:     { name: "Chessnut",    desc: "Moderne et plat",                          author: "Alexis Luengas",           license: "Apache 2.0" },
   "kiwen-suwi": { name: "Pictogramme", desc: "Formes épurées",                           author: "neverRare",                license: "CC BY 4.0" },
-  pixel:        { name: "Pixel",       desc: "Rétro, jeux vidéo",                        author: "therealqtpi",              license: "AGPLv3+" },
+  california:   { name: "California",  desc: "Moderne et net, traits fins",              author: "Jerry S.",                 license: "CC BY-NC-SA 4.0" },
+  tatiana:      { name: "Tatiana",     desc: "Staunton en relief, élégant",              author: "sadsnake1",                license: "CC BY-NC-SA 4.0" },
+  chess7:       { name: "Chess 7",     desc: "Diagramme de presse, trait épais",         author: "Style-7",                  license: "freeware" },
 };
 export const DEFAULT_SET = "cburnett";
 

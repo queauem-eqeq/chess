@@ -1,9 +1,9 @@
 import { Chessground } from "chessground";
-import { prefs, setPrefs, BOARDS, PIECE_COLORS, ACCENTS, DEFAULTS, boardSvg } from "../prefs.js?v=20261221155513";
-import { PIECE_SETS, pieceUrl } from "../pieces.js?v=20261221155513";
+import { prefs, setPrefs, BOARDS, PIECE_COLORS, ACCENTS, DEFAULTS, boardSvg } from "../prefs.js?v=20261221160022";
+import { PIECE_SETS, pieceUrl } from "../pieces.js?v=20261221160022";
 const svgUrl = (svg) => `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`;
-import { configured, sb, session, loadMyProfile, uploadAvatar, signOut, updatePassword, onAuth, rpc, offlineNote } from "../supa.js?v=20261221155513";
-import { avatar, esc, toast, go, confirmBox, passwordToggles } from "../ui.js?v=20261221155513";
+import { configured, sb, session, loadMyProfile, uploadAvatar, signOut, updatePassword, onAuth, rpc, offlineNote } from "../supa.js?v=20261221160022";
+import { avatar, esc, toast, go, confirmBox, passwordToggles } from "../ui.js?v=20261221160022";
 
 const SAMPLE = "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 3 5";
 
@@ -34,7 +34,10 @@ export async function render(root) {
         </section>
         <section class="block">
           <h2 class="label">Plateau</h2>
+          <p class="sublabel">Classiques</p>
           <div class="choice-grid boards" id="boards"></div>
+          <p class="sublabel">Style affiche</p>
+          <div class="choice-grid boards" id="boards2"></div>
           <div class="color-pickers">
             <label><span class="label">Cases claires</span><input type="color" data-k="boardLight"></label>
             <label><span class="label">Cases foncées</span><input type="color" data-k="boardDark"></label>
@@ -48,7 +51,7 @@ export async function render(root) {
         <section class="block">
           <h2 class="label">Jeu</h2>
           <div class="toggles">
-            ${[["coords", "Coordonnées sur le plateau"], ["showDests", "Afficher les coups possibles"], ["premoves", "Pré-coups (jouer pendant le tour adverse)"],
+            ${[["coords", "Coordonnées autour du plateau"], ["showDests", "Afficher les coups possibles"], ["premoves", "Pré-coups (jouer pendant le tour adverse)"],
                ["autoQueen", "Promotion automatique en dame"], ["animation", "Animations"], ["sound", "Sons"]]
               .map(([k, l]) => `<label class="switch"><input type="checkbox" data-t="${k}"><span></span>${l}</label>`).join("")}
           </div>
@@ -75,9 +78,11 @@ export async function render(root) {
     $("#pcolors").innerHTML = Object.entries(PIECE_COLORS).map(([k, c]) => `
       <button class="chip ${prefs.pieceColors === k ? "on" : ""}" data-pc="${k}"><i style="background:${c.whiteFill};border-color:${c.whiteLine}"></i><i style="background:${c.blackFill};border-color:${c.blackLine}"></i>${c.name}</button>`).join("")
       + `<button class="chip ${prefs.pieceColors === "custom" ? "on" : ""}" disabled>Perso</button>`;
-    $("#boards").innerHTML = Object.entries(BOARDS).map(([k, b]) => `
-      <button class="choice ${prefs.board === k ? "on" : ""}" data-board="${k}">
-        <span class="board-prev" style='background-image:${svgUrl(boardSvg(b.light, b.dark, b.pattern || ""))}'></span><span class="label">${b.name}</span></button>`).join("");
+    const boardBtns = (g) => Object.entries(BOARDS).filter(([, b]) => b.group === g).map(([k, b]) => `
+      <button class="choice ${prefs.board === k ? "on" : ""}" data-board="${k}"${b.desc ? ` title="${b.desc}"` : ""}>
+        <span class="board-prev" style='background-image:${svgUrl(boardSvg(b.light, b.dark, b.pattern || ""))}'></span><span class="label">${b.name}</span>${b.desc ? `<small class="set-desc">${b.desc}</small>` : ""}</button>`).join("");
+    $("#boards").innerHTML = boardBtns("classique");
+    $("#boards2").innerHTML = boardBtns("affiche");
     $("#accents").innerHTML = ACCENTS.map((c) => `<button class="swatch ${prefs.accent === c ? "on" : ""}" data-accent="${c}" style="background:${c}" aria-label="${c}"></button>`).join("")
       + `<label class="swatch picker" title="Autre couleur"><input type="color" id="accentPick" value="${prefs.accent}"></label>`;
     root.querySelectorAll("input[type=color][data-k]").forEach((i) => (i.value = prefs[i.dataset.k]));

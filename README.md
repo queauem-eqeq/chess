@@ -11,6 +11,7 @@ Site d'échecs inspiré de lichess, hébergé sur GitHub Pages, avec une base Su
 - **Sur le même écran** : deux joueurs sur un seul appareil.
 - **Pendules** avec incrément. Le temps est calculé par le serveur, donc identique chez les deux joueurs. La partie est annulée si le premier coup n'est pas joué dans les 30 secondes.
 - **Avantage matériel** : pièces prises et score (+3, etc.).
+- **Coordonnées** en bordure extérieure du plateau, centrées sur chaque case.
 - **Revoir les coups** : liste cliquable, boutons ⏮ ◀ ▶ ⏭, flèches du clavier, retournement du plateau.
 - Pré-coups, flèches de couleur (clic droit), sons, proposition de nulle, abandon, revanche, export PGN.
 - **Entraînement** :
@@ -20,7 +21,7 @@ Site d'échecs inspiré de lichess, hébergé sur GitHub Pages, avec une base Su
 - **Membres** : tous les joueurs inscrits (photo, pseudo, nom & prénom, Elo, parties, victoires/nulles/défaites, % de victoires, dernière partie, date d'inscription), recherche, 6 tris et filtre « en ligne » (présence en temps réel).
 - **Classement Elo** : départ à 1500, facteur K 40 pendant les 30 premières parties puis 20.
 - **Profil** : statistiques, courbe Elo, historique des parties (y compris contre l'ordinateur).
-- **Préférences** : 10 jeux de pièces de référence (Wikipédia/cburnett, Merida, Alpha, Leipzig, Companion, Staunton, Maestro, Chessnut, Pictogramme, Pixel), couleurs d'origine ou 4 palettes plus des couleurs libres (filtre bicolore), 11 plateaux plus des couleurs libres et des cases hachurées, couleur d'accent, options de jeu. Elles sont enregistrées sur l'appareil et synchronisées avec le compte.
+- **Préférences** : 12 jeux de pièces de référence (Wikipédia/cburnett, Merida, Alpha, Leipzig, Companion, Staunton, Maestro, Chessnut, Pictogramme, California, Tatiana, Chess 7), couleurs d'origine ou 4 palettes plus des couleurs libres (filtre bicolore), 10 plateaux classiques (lichess, chess.com, tournoi, bois…) et 10 plateaux style affiche, plus des couleurs libres et des cases hachurées, couleur d'accent, options de jeu. Elles sont enregistrées sur l'appareil et synchronisées avec le compte.
 - Taille des cases fixe : 64 px sur ordinateur, 46 px sur mobile.
 
 **Un compte est obligatoire pour entrer** : sans connexion, toutes les pages renvoient vers la connexion ou l'inscription (pseudo, e-mail, mot de passe). Un lien d'invitation ouvert sans compte mène à l'inscription, puis à la partie.
@@ -51,7 +52,7 @@ Site d'échecs inspiré de lichess, hébergé sur GitHub Pages, avec une base Su
 | `js/game-ui.js` | Plateau, pendules, matériel, liste et navigation des coups |
 | `js/views/*.js` | Pages : accueil, partie en ligne, ordinateur, profil, classement, réglages, connexion |
 | `js/engine-worker.js` | Moteur de l'ordinateur (alpha-bêta et recherche de calme) |
-| `js/pieces.js`, `pieces/` | Les 10 jeux de pièces (SVG) et leurs crédits |
+| `js/pieces.js`, `pieces/` | Les 12 jeux de pièces (SVG) et leurs crédits |
 | `js/prefs.js` | Préférences, plateaux et palettes |
 | `js/supa.js` | Connexion Supabase, comptes, photos |
 | `js/views/training.js`, `puzzles.js`, `openings.js`, `js/training-data.js`, `data/ouvertures.tsv` | Section Entraînement |
@@ -68,7 +69,7 @@ Site d'échecs inspiré de lichess, hébergé sur GitHub Pages, avec une base Su
 
 Le plateau vient de [chessground](https://github.com/lichess-org/chessground) (GPL-3.0) et les règles de [chess.js](https://github.com/jhlywa/chess.js) (BSD-2).
 
-Jeux de pièces (dessins diffusés par [lichess](https://github.com/lichess-org/lila/blob/master/COPYING.md)) : cburnett — Colin M.L. Burnett (GPLv2+) ; Merida et Leipzig — Armando Hernández Marroquín (GPLv2+ / freeware) ; Alpha — Eric Bentzen (usage personnel non commercial) ; Companion — David L. Brown (freeware) ; Staunty et Maestro — sadsnake1 (CC BY-NC-SA 4.0) ; Chessnut — Alexis Luengas (Apache 2.0) ; Kiwen-suwi — neverRare (CC BY 4.0) ; Pixel — therealqtpi (AGPLv3+).
+Jeux de pièces (dessins diffusés par [lichess](https://github.com/lichess-org/lila/blob/master/COPYING.md)) : cburnett — Colin M.L. Burnett (GPLv2+) ; Merida et Leipzig — Armando Hernández Marroquín (GPLv2+ / freeware) ; Alpha — Eric Bentzen (usage personnel non commercial) ; Companion — David L. Brown (freeware) ; Staunty et Maestro — sadsnake1 (CC BY-NC-SA 4.0) ; Chessnut — Alexis Luengas (Apache 2.0) ; Kiwen-suwi — neverRare (CC BY 4.0) ; California — Jerry S. (CC BY-NC-SA 4.0) ; Tatiana — sadsnake1 (CC BY-NC-SA 4.0) ; Chess 7 — Style-7 (freeware).
 
 ## Publier une mise à jour
 

@@ -1,4 +1,4 @@
-import { loadPuzzleStats } from "../training-data.js?v=20261221155513";
+import { loadPuzzleStats } from "../training-data.js?v=20261221160022";
 
 export async function render(root) {
   const s = loadPuzzleStats();
