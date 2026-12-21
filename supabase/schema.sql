@@ -174,7 +174,9 @@ returns public.games language plpgsql security definer set search_path = public 
 declare me uuid := auth.uid(); g games; c text;
 begin
   if me is null then raise exception 'Connexion requise'; end if;
-  if p_initial < 15000 or p_initial > 10800000 or p_increment < 0 or p_increment > 180000 then
+  -- 0 + 0 = partie sans limite de temps
+  if not (p_initial = 0 and p_increment = 0)
+     and (p_initial < 15000 or p_initial > 10800000 or p_increment < 0 or p_increment > 180000) then
     raise exception 'Cadence invalide';
   end if;
   c := case when p_color in ('w','b') then p_color when random() < 0.5 then 'w' else 'b' end;
@@ -242,7 +244,7 @@ begin
   if p_ply <> cardinality(g.moves) then raise exception 'Position désynchronisée'; end if;
   if p_uci !~ '^[a-h][1-8][a-h][1-8][qrbn]?$' then raise exception 'Coup invalide'; end if;
 
-  if cardinality(g.moves) >= 2 then
+  if cardinality(g.moves) >= 2 and g.initial_ms > 0 then   -- pas de pendule sans limite de temps
     el := (extract(epoch from (now() - g.last_move_at)) * 1000)::int;
     rem := case when side = 'w' then g.white_ms else g.black_ms end - el;
     if rem <= 0 then
@@ -269,13 +271,14 @@ begin
   return g;
 end $$;
 
--- Temps écoulé, ou premier coup non joué dans les 30 s (partie annulée)
+-- Temps écoulé, ou premier coup non joué dans les 30 s (partie annulée) — sauf partie sans limite
 create or replace function public.claim_timeout(p_id uuid)
 returns public.games language plpgsql security definer set search_path = public as $$
 declare g games; side text; el int;
 begin
   select * into g from games where id = p_id for update;
   if not found or g.status <> 'active' then return g; end if;
+  if g.initial_ms = 0 then return g; end if;   -- sans limite de temps : ni chute, ni annulation automatique
   side := case when cardinality(g.moves) % 2 = 0 then 'w' else 'b' end;
   el := (extract(epoch from (now() - g.last_move_at)) * 1000)::int;
   if cardinality(g.moves) < 2 then

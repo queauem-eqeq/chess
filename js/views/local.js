@@ -1,7 +1,7 @@
-import { GameUI } from "../game-ui.js?v=20261221204053";
-import { session, rpc, configured } from "../supa.js?v=20261221204053";
-import { avatar, aiAvatar, esc, tcLabel, speed, resultText, toast, copyText, go, confirmBox } from "../ui.js?v=20261221204053";
-import { play } from "../sound.js?v=20261221204053";
+import { GameUI } from "../game-ui.js?v=20261221213902";
+import { session, rpc, configured } from "../supa.js?v=20261221213902";
+import { avatar, aiAvatar, esc, tcLabel, speed, resultText, toast, copyText, go, confirmBox } from "../ui.js?v=20261221213902";
+import { play } from "../sound.js?v=20261221213902";
 
 const LEVELS = { 1: "Débutant", 2: "Intermédiaire", 3: "Confirmé", 4: "Expert" };
 
@@ -36,7 +36,7 @@ export async function render(root, { mode, query }) {
   let worker = null;
   if (ai) {
     const chessUrl = import.meta.resolve("chess.js");
-    const wurl = new URL("../engine-worker.js?v=20261221204053", import.meta.url);
+    const wurl = new URL("../engine-worker.js?v=20261221213902", import.meta.url);
     wurl.searchParams.set("chess", chessUrl);
     worker = new Worker(wurl.href, { type: "module" });
     worker.onmessage = (e) => {
@@ -54,7 +54,7 @@ export async function render(root, { mode, query }) {
   if (ai) ui.setPlayers(myColor === "white" ? { white: meP, black: aiP } : { white: aiP, black: meP });
   else ui.setPlayers({ white: { name: "Blancs", avatar: `<i class="pc king white avatar-piece"></i>` }, black: { name: "Noirs", avatar: `<i class="pc king black avatar-piece"></i>` } });
 
-  ui.setHead(`<span class="label">${ai ? "Contre l'ordinateur" : "Même écran"}</span><span class="label dim">${initial ? `${tcLabel(initial, inc)} · ${speed(initial, inc)}` : "Sans pendule"}</span>`);
+  ui.setHead(`<span class="label">${ai ? "Contre l'ordinateur" : "Même écran"}</span><span class="label dim">${initial ? `${tcLabel(initial, inc)} · ${speed(initial, inc)}` : "Sans limite de temps"}</span>`);
   ui.setMovable(ai ? myColor : "both");
   ui.setClock(clock);
 

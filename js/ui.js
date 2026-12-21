@@ -35,7 +35,7 @@ export function tcLabel(initialMs, incMs) {
   return `${mm}+${Math.round(incMs / 1000)}`;
 }
 export function speed(initialMs, incMs) {
-  if (!initialMs) return "Illimitée";
+  if (!initialMs) return "Sans limite";
   const est = initialMs / 1000 + 40 * (incMs / 1000);
   if (est < 179) return "Bullet";
   if (est < 479) return "Blitz";
@@ -117,7 +117,7 @@ export function go(h) {
 /** Choix de cadence réutilisés dans les fenêtres */
 export const MINUTES = [0.25, 0.5, 1, 2, 3, 5, 10, 15, 20, 30, 45, 60, 90];
 export const INCREMENTS = [0, 1, 2, 3, 5, 10, 15, 20, 30];
-export const QUICK = [[1, 0], [2, 1], [3, 0], [3, 2], [5, 0], [5, 3], [10, 0], [10, 5], [15, 10]];
+export const QUICK = [[1, 0], [2, 1], [3, 0], [3, 2], [5, 0], [5, 3], [10, 0], [10, 5], [15, 10], [0, 0]];
 
 const EYE = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`;
 const EYE_OFF = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3l18 18M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7c1.8 0 3.4-.5 4.8-1.3M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>`;

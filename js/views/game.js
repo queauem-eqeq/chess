@@ -1,7 +1,7 @@
-import { GameUI } from "../game-ui.js?v=20261221204053";
-import { configured, sb, session, rpc, getProfiles, profileCache, serverNow, syncTime, loadMyProfile, onAuth, offlineNote } from "../supa.js?v=20261221204053";
-import { avatar, aiAvatar, esc, tcLabel, speed, resultText, toast, copyText, go, confirmBox } from "../ui.js?v=20261221204053";
-import { play } from "../sound.js?v=20261221204053";
+import { GameUI } from "../game-ui.js?v=20261221213902";
+import { configured, sb, session, rpc, getProfiles, profileCache, serverNow, syncTime, loadMyProfile, onAuth, offlineNote } from "../supa.js?v=20261221213902";
+import { avatar, aiAvatar, esc, tcLabel, speed, resultText, toast, copyText, go, confirmBox } from "../ui.js?v=20261221213902";
+import { play } from "../sound.js?v=20261221213902";
 
 const LEVELS = { 1: "Débutant", 2: "Intermédiaire", 3: "Confirmé", 4: "Expert" };
 
@@ -86,7 +86,7 @@ export async function render(root, { id }) {
   const renderPlayers = () => ui.setPlayers({ white: playerInfo("white"), black: playerInfo("black") });
 
   function renderPanel() {
-    const tc = g.initial_ms ? `${tcLabel(g.initial_ms, g.increment_ms)} · ${speed(g.initial_ms, g.increment_ms)}` : "Sans pendule";
+    const tc = g.initial_ms ? `${tcLabel(g.initial_ms, g.increment_ms)} · ${speed(g.initial_ms, g.increment_ms)}` : "Sans limite de temps";
     ui.setHead(`<span class="label">${g.mode === "ai" ? "Contre l'ordinateur" : g.rated ? "Partie classée" : "Partie amicale"}</span><span class="label dim">${tc}</span>`);
     const st = g.status;
     let status = "", extra = "", actions = [];
@@ -115,7 +115,7 @@ export async function render(root, { id }) {
       const inCheck = ui.chess.inCheck();
       if (myColor) {
         status = `<div class="status-line ${turn === myColor ? "your-turn" : ""}">${turn === myColor ? "À vous de jouer" : "Au tour de l'adversaire"}${inCheck ? ` <b class="accent-text">Échec</b>` : ""}</div>`;
-        if (g.moves.length < 2) status += `<p class="muted small" data-firstmove>${turn === myColor ? "Jouez votre premier coup" : "L'adversaire doit jouer son premier coup"} (<span data-countdown></span> s), sinon la partie est annulée.</p>`;
+        if (g.moves.length < 2 && g.initial_ms > 0) status += `<p class="muted small" data-firstmove>${turn === myColor ? "Jouez votre premier coup" : "L'adversaire doit jouer son premier coup"} (<span data-countdown></span> s), sinon la partie est annulée.</p>`;
         const myLetter = myColor[0];
         if (g.draw_offer && g.draw_offer !== myLetter) {
           extra = `<div class="offer"><span>Votre adversaire propose la nulle.</span><div class="row"><button class="btn primary" data-draw-yes>Accepter</button><button class="btn ghost" data-draw-no>Refuser</button></div></div>`;
@@ -214,7 +214,7 @@ export async function render(root, { id }) {
   // Filet de sécurité si le temps réel décroche + compte à rebours du premier coup
   const poll = setInterval(() => { if (!document.hidden && g && g.status !== "finished" && g.status !== "aborted") load(); }, 8000);
   const ticker = setInterval(() => {
-    if (!g || g.status !== "active" || g.moves.length >= 2) return;
+    if (!g || g.status !== "active" || g.moves.length >= 2 || !g.initial_ms) return;
     const left = Math.ceil((30000 - (serverNow() - Date.parse(g.last_move_at))) / 1000);
     const el = root.querySelector("[data-countdown]");
     if (el) el.textContent = Math.max(0, left);

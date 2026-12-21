@@ -221,8 +221,9 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 .qt-sp { font: 500 10.5px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 .quick-tile:hover { background: var(--text); color: var(--bg); }
 .quick-tile:hover .qt-sp { color: var(--bg); }
+.quick-tile.untimed { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: flex-start; gap: 16px; min-height: 0; }
 .quick-tile.busy { background: var(--accent); color: var(--accent-ink); }
-@media (max-width: 600px) { .quick-tile { min-height: 84px; padding: 10px 12px; } .qt-tc { font-size: 32px; } }
+@media (max-width: 600px) { .quick-tile { min-height: 84px; padding: 10px 12px; } .quick-tile.untimed { min-height: 0; } .qt-tc { font-size: 32px; } }
 
 .side-actions-home { display: flex; flex-direction: column; gap: 8px; }
 .big-btn {

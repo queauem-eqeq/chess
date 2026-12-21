@@ -1,5 +1,5 @@
-import { configured, session, sb, rpc, getProfiles, onAuth, offlineNote } from "../supa.js?v=20261221204053";
-import { esc, avatar, tcLabel, speed, modal, toast, go, MINUTES, INCREMENTS, QUICK, $, timeAgo } from "../ui.js?v=20261221204053";
+import { configured, session, sb, rpc, getProfiles, onAuth, offlineNote } from "../supa.js?v=20261221213902";
+import { esc, avatar, tcLabel, speed, modal, toast, go, MINUTES, INCREMENTS, QUICK, $, timeAgo } from "../ui.js?v=20261221213902";
 
 const LEVELS = { 1: "Débutant", 2: "Intermédiaire", 3: "Confirmé", 4: "Expert" };
 
@@ -19,7 +19,7 @@ export async function render(root) {
       <section class="block">
         <div class="block-head"><h2 class="label">Partie rapide</h2><span class="label dim">${configured ? "Classée · adversaire automatique" : "Sur le site en ligne"}</span></div>
         <div class="quick">
-          ${QUICK.map(([m, i]) => `<button class="quick-tile" data-m="${m}" data-i="${i}"><span class="qt-tc">${m}+${i}</span><span class="qt-sp">${speed(m * 60000, i * 1000)}</span></button>`).join("")}
+          ${QUICK.map(([m, i]) => `<button class="quick-tile${m ? "" : " untimed"}" data-m="${m}" data-i="${i}"><span class="qt-tc">${m ? `${m}+${i}` : "∞"}</span><span class="qt-sp">${m ? speed(m * 60000, i * 1000) : "Sans limite de temps"}</span></button>`).join("")}
         </div>
       </section>
 
@@ -138,6 +138,12 @@ export async function render(root) {
 
 /* ---------- Fenêtres de création ---------- */
 const optMin = (sel) => MINUTES.map((m) => `<option value="${m}" ${m === sel ? "selected" : ""}>${m < 1 ? { 0.25: "¼", 0.5: "½" }[m] : m} min</option>`).join("");
+const NOLIMIT = `<option value="0">Sans limite de temps</option>`;
+/** Sans limite : l'incrément n'a pas de sens, on le grise. */
+function linkInc(form) {
+  const sync = () => { const off = +form.min.value === 0; form.inc.disabled = off; if (off) form.inc.value = "0"; };
+  form.min.addEventListener("change", sync); sync();
+}
 const optInc = (sel) => INCREMENTS.map((i) => `<option value="${i}" ${i === sel ? "selected" : ""}>+${i} s</option>`).join("");
 const colorPick = `
   <div class="seg" role="radiogroup">
@@ -150,7 +156,7 @@ function createDialog(friend) {
   const m = modal(friend ? "Défier un ami" : "Créer une partie", `
     <form class="form">
       <div class="field-row">
-        <label class="field"><span class="label">Temps</span><select name="min">${optMin(5)}</select></label>
+        <label class="field"><span class="label">Temps</span><select name="min">${NOLIMIT}${optMin(5)}</select></label>
         <label class="field"><span class="label">Incrément</span><select name="inc">${optInc(3)}</select></label>
       </div>
       <div class="field"><span class="label">Couleur</span>${colorPick}</div>
@@ -158,6 +164,7 @@ function createDialog(friend) {
       ${friend ? "" : `<label class="switch"><input type="checkbox" name="open" checked><span></span>Visible dans les parties ouvertes</label>`}
       <button class="btn primary block">${friend ? "Créer le lien d'invitation" : "Créer la partie"}</button>
     </form>`);
+  linkInc(m.el.querySelector("form"));
   m.el.querySelector("form").onsubmit = async (e) => {
     e.preventDefault();
     const f = e.target; const btn = f.querySelector("button.primary"); btn.disabled = true;
@@ -179,11 +186,12 @@ function aiDialog() {
       </div>
       <div class="field"><span class="label">Couleur</span>${colorPick}</div>
       <div class="field-row">
-        <label class="field"><span class="label">Temps</span><select name="min"><option value="0" selected>Sans pendule</option>${optMin(-1)}</select></label>
+        <label class="field"><span class="label">Temps</span><select name="min">${NOLIMIT.replace("<option", "<option selected")}${optMin(-1)}</select></label>
         <label class="field"><span class="label">Incrément</span><select name="inc">${optInc(0)}</select></label>
       </div>
       <button class="btn accent block">Commencer</button>
     </form>`);
+  linkInc(m.el.querySelector("form"));
   m.el.querySelector("form").onsubmit = (e) => {
     e.preventDefault(); const f = e.target; m.close();
     go(`#/play/ai?level=${f.level.value}&color=${f.color.value}&min=${f.min.value}&inc=${f.inc.value}&t=${Date.now()}`);
@@ -194,12 +202,13 @@ function localDialog() {
   const m = modal("Sur le même écran", `
     <form class="form">
       <div class="field-row">
-        <label class="field"><span class="label">Temps</span><select name="min"><option value="0">Sans pendule</option>${optMin(10)}</select></label>
+        <label class="field"><span class="label">Temps</span><select name="min">${NOLIMIT}${optMin(10)}</select></label>
         <label class="field"><span class="label">Incrément</span><select name="inc">${optInc(0)}</select></label>
       </div>
       <label class="switch"><input type="checkbox" name="flip"><span></span>Retourner le plateau à chaque coup</label>
       <button class="btn primary block">Commencer</button>
     </form>`);
+  linkInc(m.el.querySelector("form"));
   m.el.querySelector("form").onsubmit = (e) => {
     e.preventDefault(); const f = e.target; m.close();
     go(`#/play/local?min=${f.min.value}&inc=${f.inc.value}&flip=${f.flip.checked ? 1 : 0}&t=${Date.now()}`);
