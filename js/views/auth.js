@@ -1,5 +1,5 @@
-import { configured, session, signIn, signUp, resetPassword, updatePassword } from "../supa.js?v=20261221191013";
-import { esc, toast, go, passwordToggles } from "../ui.js?v=20261221191013";
+import { configured, session, signIn, signUp, resetPassword, updatePassword } from "../supa.js?v=20261221192025";
+import { esc, toast, go, passwordToggles } from "../ui.js?v=20261221192025";
 
 export async function render(root, { tab }) {
   if (!configured) {
@@ -25,7 +25,7 @@ export async function render(root, { tab }) {
 
   const login = tab === "connexion";
   root.innerHTML = `<div class="page auth">
-    <div class="auth-art checker" aria-hidden="true"><div class="auth-art-title">Échecs<br>en ligne</div></div>
+    <div class="auth-art" aria-hidden="true"><img src="img/destrier.svg" alt=""><div class="auth-art-title">White<br>Knight</div></div>
     <div class="auth-card">
       <div class="tabs"><a href="#/connexion" class="${login ? "active" : ""}">Connexion</a><a href="#/inscription" class="${login ? "" : "active"}">Créer un compte</a></div>
       <h1 class="display sm">${login ? "Bon retour" : "Créer mon profil"}</h1>

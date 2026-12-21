@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="120 150 380 525" role="img" aria-label="WhiteKnight : cavalier d'échecs en destrier barde"><defs>
+<pattern id="chk" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#0d0c0b"/><rect width="12" height="12" fill="#efe9df"/><rect x="12" y="12" width="12" height="12" fill="#efe9df"/></pattern>
+<pattern id="chks" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#0d0c0b"/><rect width="7" height="7" fill="#efe9df"/><rect x="7" y="7" width="7" height="7" fill="#efe9df"/></pattern>
+<pattern id="vs" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#0d0c0b"/><rect width="5" height="10" fill="#efe9df"/></pattern>
+<pattern id="hs" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#0d0c0b"/><rect width="10" height="5" fill="#efe9df"/></pattern>
+<pattern id="plus" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#0d0c0b"/><rect x="8" y="3" width="4" height="14" fill="#efe9df"/><rect x="3" y="8" width="14" height="4" fill="#efe9df"/></pattern>
+<pattern id="x" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="20" height="20" fill="#0d0c0b"/><rect x="8" y="3" width="4" height="14" fill="#efe9df"/><rect x="3" y="8" width="14" height="4" fill="#efe9df"/></pattern>
+<pattern id="dia" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#0d0c0b"/><rect width="8" height="8" fill="#efe9df"/><rect x="8" y="8" width="8" height="8" fill="#efe9df"/></pattern>
+<pattern id="iso" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="translate(300 0) scale(1 .577) rotate(45)"><rect width="40" height="40" fill="#0d0c0b"/><rect width="20" height="20" fill="#efe9df"/><rect x="20" y="20" width="20" height="20" fill="#efe9df"/></pattern>
+
+<pattern id="chki" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#efe9df"/><rect width="12" height="12" fill="#0d0c0b"/><rect x="12" y="12" width="12" height="12" fill="#0d0c0b"/></pattern>
+<pattern id="chksi" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#efe9df"/><rect width="7" height="7" fill="#0d0c0b"/><rect x="7" y="7" width="7" height="7" fill="#0d0c0b"/></pattern>
+<pattern id="vsi" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#efe9df"/><rect width="5" height="10" fill="#0d0c0b"/></pattern>
+<pattern id="hsi" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#efe9df"/><rect width="10" height="5" fill="#0d0c0b"/></pattern>
+<pattern id="plusi" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#efe9df"/><rect x="8" y="3" width="4" height="14" fill="#0d0c0b"/><rect x="3" y="8" width="14" height="4" fill="#0d0c0b"/></pattern>
+<pattern id="xi" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="20" height="20" fill="#efe9df"/><rect x="8" y="3" width="4" height="14" fill="#0d0c0b"/><rect x="3" y="8" width="14" height="4" fill="#0d0c0b"/></pattern>
+<pattern id="diai" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#efe9df"/><rect width="8" height="8" fill="#0d0c0b"/><rect x="8" y="8" width="8" height="8" fill="#0d0c0b"/></pattern>
+<pattern id="isoi" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="translate(300 0) scale(1 .577) rotate(45)"><rect width="40" height="40" fill="#efe9df"/><rect width="20" height="20" fill="#0d0c0b"/><rect x="20" y="20" width="20" height="20" fill="#0d0c0b"/></pattern>
+</defs>
+
+
+
+
+<g transform="translate(140 176) scale(1.55)">
+  <path d="M118 46 C116 18 132 -2 160 -10 C158 14 146 34 124 48 Z" fill="#d94a33"/>
+  <path d="M58 262 C54 236 60 214 84 192 C70 184 52 180 38 182 C22 184 12 172 14 158 C15 148 18 140 24 134 L84 74 C94 60 104 50 116 44 L124 10 L144 42 C176 52 196 92 198 150 C200 196 196 232 190 262 Z" fill="#efe9df"/>
+  <path d="M84 192 L186 106 C198 156 206 214 220 292 A14.5 14.5 0 0 1 191 292 A14.5 14.5 0 0 1 162 292 A14.5 14.5 0 0 1 133 292 A14.5 14.5 0 0 1 104 292 A14.5 14.5 0 0 1 75 292 A14.5 14.5 0 0 1 46 292 C48 252 60 216 84 192 Z" fill="url(#chk)"/>
+  <path d="M84 192 L186 106" stroke="#d94a33" stroke-width="9"/>
+  <path d="M112 50 L126 62 L62 150 L38 158 L27 144 L88 78 Z" fill="url(#hs)" stroke="#efe9df" stroke-width="3"/>
+  <circle cx="104" cy="88" r="12" fill="#efe9df"/><circle cx="104" cy="88" r="8" fill="#0d0c0b"/>
+  <circle cx="28" cy="152" r="4.5" fill="#0d0c0b"/>
+  <path d="M60 230 L200 230" stroke="url(#x)" stroke-width="22"/>
+</g></svg>

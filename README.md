@@ -69,6 +69,8 @@ Site d'échecs inspiré de lichess, hébergé sur GitHub Pages, avec une base Su
 
 Le plateau vient de [chessground](https://github.com/lichess-org/chessground) (GPL-3.0) et les règles de [chess.js](https://github.com/jhlywa/chess.js) (BSD-2).
 
+Logo : cavalier du jeu Companion (David L. Brown, freeware). Illustration d'accueil : « Le destrier », dessin original du projet.
+
 Jeux de pièces (dessins diffusés par [lichess](https://github.com/lichess-org/lila/blob/master/COPYING.md)) : cburnett — Colin M.L. Burnett (GPLv2+) ; Merida et Leipzig — Armando Hernández Marroquín (GPLv2+ / freeware) ; Alpha — Eric Bentzen (usage personnel non commercial) ; Companion — David L. Brown (freeware) ; Staunty et Maestro — sadsnake1 (CC BY-NC-SA 4.0) ; Chessnut — Alexis Luengas (Apache 2.0) ; Kiwen-suwi — neverRare (CC BY 4.0) ; California — Jerry S. (CC BY-NC-SA 4.0) ; Tatiana — sadsnake1 (CC BY-NC-SA 4.0) ; Chess 7 — Style-7 (freeware).
 
 ## Publier une mise à jour
