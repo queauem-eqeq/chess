@@ -1,4 +1,4 @@
-import { pieceCss, PIECE_SETS, DEFAULT_SET } from "./pieces.js?v=20261221202937";
+import { pieceCss, PIECE_SETS, DEFAULT_SET } from "./pieces.js?v=20261221204053";
 
 /* Plateaux : couleur claire, couleur foncée, motif éventuel des cases foncées.
    « classique » = couleurs reconnues (sites de référence, plateaux de club) ; « affiche » = style du site. */
@@ -36,14 +36,14 @@ export const PIECE_COLORS = {
   or:        { name: "Or & argent",    whiteFill: "#e8c872", whiteLine: "#3a2c12", blackFill: "#a7adb7", blackLine: "#1d2126" },
 };
 
-export const ACCENTS = ["#d94a33", "#e9e2d8", "#e8b23a", "#1fc8b4", "#7c8a6c", "#8296c6", "#b06ad9"];
+export const ACCENTS = ["#e23a1e", "#e9e2d8", "#e8b23a", "#1fc8b4", "#7c8a6c", "#8296c6", "#b06ad9"];
 
 export const DEFAULTS = {
   pieceSet: "cburnett",
   board: "pierre", boardLight: "#e9e2d8", boardDark: "#9d9284", boardPattern: "",
   pieceColors: "origine",
   whiteFill: "#ffffff", whiteLine: "#111111", blackFill: "#141414", blackLine: "#ececec",
-  accent: "#d94a33",
+  accent: "#e23a1e",
   coords: true, showDests: true, animation: true, sound: true, autoQueen: false, premoves: true,
 };
 
@@ -106,6 +106,7 @@ export function applyPrefs() {
   if (!PIECE_SETS[p.pieceSet]) p.pieceSet = DEFAULT_SET;   // anciens jeux (Minimal, Lettres…) retirés
   if (p.pieceColors === "classique") p.pieceColors = "origine";
   if (p.board === "bois") p.board = "brun";              // ancien nom du plateau brun
+  if ((p.accent || "").toLowerCase() === "#d94a33") p.accent = "#e23a1e"; // ancien rouge → rouge Red Knight
   applyPieceFilters(p);
   const board = `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(boardSvg(p.boardLight, p.boardDark, p.boardPattern))}")`;
   const accentInk = lum(p.accent) > 0.6 ? "#111" : "#fff";

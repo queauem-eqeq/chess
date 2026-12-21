@@ -6,7 +6,7 @@ export function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
-const AV_COLORS = ["#d94a33", "#e8b23a", "#1fc8b4", "#7c8a6c", "#8296c6", "#b06ad9", "#e9e2d8"];
+const AV_COLORS = ["#e23a1e", "#e8b23a", "#1fc8b4", "#7c8a6c", "#8296c6", "#b06ad9", "#e9e2d8"];
 export function avatar(p, size = 36, extra = "") {
   const name = p?.username || "?";
   if (p?.avatar_url) return `<img class="avatar ${extra}" src="${esc(p.avatar_url)}" alt="" width="${size}" height="${size}" style="width:${size}px;height:${size}px" loading="lazy">`;

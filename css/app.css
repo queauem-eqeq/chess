@@ -6,8 +6,8 @@
   --bg: #0d0c0b; --bg2: #121110; --panel: #161513; --panel2: #1c1b18;
   --line: rgba(233, 226, 216, .12); --line2: rgba(233, 226, 216, .26);
   --text: #e9e2d8; --muted: #8e877c; --dim: #6b655c;
-  --accent: #d94a33; --accent-ink: #fff;
-  --win: #7fae6b; --loss: #d94a33;
+  --accent: #e23a1e; --accent-ink: #fff;
+  --win: #7fae6b; --loss: #e23a1e;
   --display: "Oswald", "Arial Narrow", Impact, sans-serif;
   --display-w: 700;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
