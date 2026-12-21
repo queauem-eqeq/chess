@@ -1,7 +1,7 @@
-import { GameUI } from "../game-ui.js?v=20261221213902";
-import { configured, sb, session, rpc, getProfiles, profileCache, serverNow, syncTime, loadMyProfile, onAuth, offlineNote } from "../supa.js?v=20261221213902";
-import { avatar, aiAvatar, esc, tcLabel, speed, resultText, toast, copyText, go, confirmBox } from "../ui.js?v=20261221213902";
-import { play } from "../sound.js?v=20261221213902";
+import { GameUI } from "../game-ui.js?v=20261221214319";
+import { configured, sb, session, rpc, getProfiles, profileCache, serverNow, syncTime, loadMyProfile, onAuth, offlineNote } from "../supa.js?v=20261221214319";
+import { avatar, aiAvatar, esc, tcLabel, speed, resultText, toast, copyText, go, confirmBox } from "../ui.js?v=20261221214319";
+import { play } from "../sound.js?v=20261221214319";
 
 const LEVELS = { 1: "Débutant", 2: "Intermédiaire", 3: "Confirmé", 4: "Expert" };
 
@@ -33,19 +33,27 @@ export async function render(root, { id }) {
   }
 
   let lastSig = "";
-  const sig = (r) => [r.status, r.moves.length, r.white, r.black, r.white_ms, r.black_ms, r.last_move_at, r.draw_offer, r.rematch_id, r.result].join("|");
+  const sig = (r) => [r.status, r.moves.length, r.white, r.black, r.white_ms, r.black_ms, r.last_move_at, r.draw_offer, r.takeback_offer, r.takebacks, r.rematch_id, r.result].join("|");
   async function apply(row, force = false) {
     if (destroyed) return;
-    if (g && row.moves.length < g.moves.length && row.status === g.status) return; // ancienne version
+    // ancienne version (sauf reprise acceptée : la liste raccourcit mais le compteur de reprises augmente)
+    if (g && row.moves.length < g.moves.length && row.status === g.status && (row.takebacks || 0) <= (g.takebacks || 0)) return;
     // rafraîchissement sans changement (toutes les 8 s, présence…) : on ne redessine rien
     const s = sig(row);
     if (!force && s === lastSig) return;
     lastSig = s;
     const prevStatus = g?.status;
+    const prev = g;
     const changedPlayers = !g || g.white !== row.white || g.black !== row.black || (prevStatus !== row.status && row.status === "finished");
     g = row;
     myColor = uid() && row.white === uid() ? "white" : uid() && row.black === uid() ? "black" : null;
     if (firstApply) { ui.setOrientation(myColor || "white"); firstApply = false; }
+    if (prev && myColor) {
+      const me = myColor[0];
+      if ((row.takebacks || 0) > (prev.takebacks || 0)) toast("Coup repris");
+      else if (prev.takeback_offer === me && !row.takeback_offer && row.moves.length === prev.moves.length && row.status === "active") toast("Demande de reprise refusée");
+      else if (row.takeback_offer && row.takeback_offer !== me && prev.takeback_offer !== row.takeback_offer) play("notify");
+    }
 
     if (changedPlayers) {
       if (row.status === "finished") { profileCache.delete(row.white); profileCache.delete(row.black); }
@@ -115,14 +123,20 @@ export async function render(root, { id }) {
       const inCheck = ui.chess.inCheck();
       if (myColor) {
         status = `<div class="status-line ${turn === myColor ? "your-turn" : ""}">${turn === myColor ? "À vous de jouer" : "Au tour de l'adversaire"}${inCheck ? ` <b class="accent-text">Échec</b>` : ""}</div>`;
-        if (g.moves.length < 2 && g.initial_ms > 0) status += `<p class="muted small" data-firstmove>${turn === myColor ? "Jouez votre premier coup" : "L'adversaire doit jouer son premier coup"} (<span data-countdown></span> s), sinon la partie est annulée.</p>`;
+        if (g.moves.length < 2 && g.initial_ms > 0 && !g.takebacks) status += `<p class="muted small" data-firstmove>${turn === myColor ? "Jouez votre premier coup" : "L'adversaire doit jouer son premier coup"} (<span data-countdown></span> s), sinon la partie est annulée.</p>`;
         const myLetter = myColor[0];
+        if (g.takeback_offer && g.takeback_offer !== myLetter) {
+          extra += `<div class="offer"><span>Votre adversaire demande à reprendre son dernier coup.</span><div class="row"><button class="btn primary" data-tb-yes>Accepter</button><button class="btn ghost" data-tb-no>Refuser</button></div></div>`;
+        } else if (g.takeback_offer === myLetter) extra += `<div class="offer muted">Demande de reprise envoyée.</div>`;
         if (g.draw_offer && g.draw_offer !== myLetter) {
-          extra = `<div class="offer"><span>Votre adversaire propose la nulle.</span><div class="row"><button class="btn primary" data-draw-yes>Accepter</button><button class="btn ghost" data-draw-no>Refuser</button></div></div>`;
-        } else if (g.draw_offer === myLetter) extra = `<div class="offer muted">Proposition de nulle envoyée.</div>`;
+          extra += `<div class="offer"><span>Votre adversaire propose la nulle.</span><div class="row"><button class="btn primary" data-draw-yes>Accepter</button><button class="btn ghost" data-draw-no>Refuser</button></div></div>`;
+        } else if (g.draw_offer === myLetter) extra += `<div class="offer muted">Proposition de nulle envoyée.</div>`;
+        const myMoves = myColor === "white" ? Math.ceil(g.moves.length / 2) : Math.floor(g.moves.length / 2);
+        const takeback = myMoves > 0 ? [{ label: "↶ Reprendre", title: "Demander à reprendre votre dernier coup", cls: "ghost", disabled: !!g.takeback_offer, onClick: () => act("offer_takeback") }] : [];
         actions = g.moves.length < 2
-          ? [{ label: "Annuler la partie", cls: "ghost", onClick: abort }]
-          : [{ label: "½ Nulle", title: "Proposer la nulle", cls: "ghost", disabled: g.draw_offer === myLetter, onClick: offerDraw },
+          ? [...takeback, { label: "Annuler la partie", cls: "ghost", onClick: abort }]
+          : [...takeback,
+             { label: "½ Nulle", title: "Proposer la nulle", cls: "ghost", disabled: g.draw_offer === myLetter, onClick: offerDraw },
              { label: "Abandonner", cls: "ghost", onClick: resign }];
       } else {
         status = `<div class="status-line">Trait aux ${turn === "white" ? "Blancs" : "Noirs"}${inCheck ? ` <b class="accent-text">Échec</b>` : ""}</div><p class="muted small">Vous regardez cette partie en spectateur.</p>`;
@@ -149,6 +163,8 @@ export async function render(root, { id }) {
     ex.querySelector("[data-share]")?.addEventListener("click", () => navigator.share({ title: "Partie d'échecs", text: "Je vous défie aux échecs !", url: `${location.origin}${location.pathname}#/join/${g.code}` }).catch(() => {}));
     ex.querySelector("[data-draw-yes]")?.addEventListener("click", offerDraw);
     ex.querySelector("[data-draw-no]")?.addEventListener("click", () => act("decline_draw"));
+    ex.querySelector("[data-tb-yes]")?.addEventListener("click", acceptTakeback);
+    ex.querySelector("[data-tb-no]")?.addEventListener("click", () => act("answer_takeback", { p_accept: false }));
     ex.querySelector("[data-rematch-yes]")?.addEventListener("click", async () => {
       try { const n = await rpc("join_game", { p_id: rematch.id }); go(`#/game/${n.id}`); } catch (e) { toast(e.message, "error"); }
     });
@@ -181,6 +197,15 @@ export async function render(root, { id }) {
   const abort = async () => { await act("abort_game"); if (g?.is_open && g.status === "aborted") go("#/"); };
   const join = async () => { try { const row = await rpc("join_game", { p_id: id }); await apply(row); } catch (e) { toast(e.message, "error"); } };
   const offerDraw = () => act("offer_draw");
+  function acceptTakeback() {
+    // même règle que le serveur : si le demandeur a le trait, on retire aussi la réponse
+    const toMove = g.moves.length % 2 ? "b" : "w";
+    const n = toMove === g.takeback_offer ? 2 : 1;
+    const ply = g.moves.length - n;
+    const fen = ui.positions[ply]?.fen;
+    if (fen == null) return load();
+    act("answer_takeback", { p_accept: true, p_ply: ply, p_fen: fen });
+  }
   const resign = async () => { if (await confirmBox("Abandonner", "Voulez-vous vraiment abandonner ?", "Abandonner")) act("resign_game"); };
   async function offerRematch() {
     try {
@@ -214,7 +239,7 @@ export async function render(root, { id }) {
   // Filet de sécurité si le temps réel décroche + compte à rebours du premier coup
   const poll = setInterval(() => { if (!document.hidden && g && g.status !== "finished" && g.status !== "aborted") load(); }, 8000);
   const ticker = setInterval(() => {
-    if (!g || g.status !== "active" || g.moves.length >= 2 || !g.initial_ms) return;
+    if (!g || g.status !== "active" || g.moves.length >= 2 || !g.initial_ms || g.takebacks) return;
     const left = Math.ceil((30000 - (serverNow() - Date.parse(g.last_move_at))) / 1000);
     const el = root.querySelector("[data-countdown]");
     if (el) el.textContent = Math.max(0, left);

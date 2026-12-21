@@ -1,9 +1,9 @@
 import { Chess } from "chess.js";
-import { GameUI } from "../game-ui.js?v=20261221213902";
-import { session } from "../supa.js?v=20261221213902";
-import { avatar, esc, toast, go } from "../ui.js?v=20261221213902";
-import { play } from "../sound.js?v=20261221213902";
-import { PUZZLE_THEMES, DIFFICULTIES, themeFr, loadPuzzleStats, savePuzzleStats, updatePuzzleRating } from "../training-data.js?v=20261221213902";
+import { GameUI } from "../game-ui.js?v=20261221214319";
+import { session } from "../supa.js?v=20261221214319";
+import { avatar, esc, toast, go } from "../ui.js?v=20261221214319";
+import { play } from "../sound.js?v=20261221214319";
+import { PUZZLE_THEMES, DIFFICULTIES, themeFr, loadPuzzleStats, savePuzzleStats, updatePuzzleRating } from "../training-data.js?v=20261221214319";
 
 const API = "https://lichess.org/api/puzzle/";
 const PKEY = "echequemat-problemes-reglages";

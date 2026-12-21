@@ -1,8 +1,8 @@
 import { Chessground } from "chessground";
 import { Chess } from "chess.js";
-import { prefs, onPrefs } from "./prefs.js?v=20261221213902";
-import { play } from "./sound.js?v=20261221213902";
-import { esc, fmtClock, $ } from "./ui.js?v=20261221213902";
+import { prefs, onPrefs } from "./prefs.js?v=20261221214319";
+import { play } from "./sound.js?v=20261221214319";
+import { esc, fmtClock, $ } from "./ui.js?v=20261221214319";
 
 const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 const VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };

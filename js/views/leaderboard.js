@@ -1,5 +1,5 @@
-import { configured, sb, session, offlineNote } from "../supa.js?v=20261221213902";
-import { avatar, esc } from "../ui.js?v=20261221213902";
+import { configured, sb, session, offlineNote } from "../supa.js?v=20261221214319";
+import { avatar, esc } from "../ui.js?v=20261221214319";
 
 export async function render(root) {
   root.innerHTML = `<div class="page">

@@ -12,6 +12,7 @@ Site d'échecs inspiré de lichess, hébergé sur GitHub Pages, avec une base Su
 - **Pendules** avec incrément. Le temps est calculé par le serveur, donc identique chez les deux joueurs. La partie est annulée si le premier coup n'est pas joué dans les 30 secondes.
 - **Avantage matériel** : pièces prises et score (+3, etc.).
 - **Coordonnées** en bordure extérieure du plateau, centrées sur chaque case.
+- **Reprise d'un coup** : demande pendant la partie, appliquée si l'adversaire accepte.
 - **Revoir les coups** : liste cliquable, boutons ⏮ ◀ ▶ ⏭, flèches du clavier, retournement du plateau.
 - Pré-coups, flèches de couleur (clic droit), sons, proposition de nulle, abandon, revanche, export PGN.
 - **Entraînement** :

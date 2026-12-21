@@ -55,6 +55,8 @@ create table if not exists public.games (
   black_ms      int not null default 300000,
   last_move_at  timestamptz,
   draw_offer    text check (draw_offer in ('w','b')),
+  takeback_offer text check (takeback_offer in ('w','b')),   -- demande de reprise d'un coup
+  takebacks     int not null default 0,                         -- nombre de reprises acceptées
   white_rating  int,
   black_rating  int,
   white_diff    int,
@@ -63,6 +65,8 @@ create table if not exists public.games (
   created_at    timestamptz not null default now(),
   ended_at      timestamptz
 );
+alter table public.games add column if not exists takeback_offer text check (takeback_offer in ('w','b'));
+alter table public.games add column if not exists takebacks int not null default 0;
 create index if not exists games_white_idx  on public.games (white, created_at desc);
 create index if not exists games_black_idx  on public.games (black, created_at desc);
 create index if not exists games_status_idx on public.games (status, is_open, created_at desc);
@@ -159,7 +163,7 @@ begin
       where id = g.black;
   end if;
   update games set status = 'finished', result = p_result, termination = p_term, ended_at = now(),
-    white_diff = wd, black_diff = bd, draw_offer = null,
+    white_diff = wd, black_diff = bd, draw_offer = null, takeback_offer = null,
     white_ms = g.white_ms, black_ms = g.black_ms
   where id = g.id returning * into g;
   return g;
@@ -258,7 +262,8 @@ begin
 
   update games set moves = array_append(moves, p_uci), fen = p_fen,
          white_ms = g.white_ms, black_ms = g.black_ms, last_move_at = now(),
-         draw_offer = case when draw_offer = side then side else null end
+         draw_offer = case when draw_offer = side then side else null end,
+         takeback_offer = null
    where id = g.id returning * into g;
 
   if p_end in ('checkmate','stalemate','repetition','insufficient','fifty') then
@@ -282,7 +287,7 @@ begin
   side := case when cardinality(g.moves) % 2 = 0 then 'w' else 'b' end;
   el := (extract(epoch from (now() - g.last_move_at)) * 1000)::int;
   if cardinality(g.moves) < 2 then
-    if el > 30000 then
+    if el > 30000 and g.takebacks = 0 then   -- pas d'annulation automatique après une reprise
       update games set status = 'aborted', termination = 'aborted', ended_at = now()
        where id = g.id returning * into g;
     end if;
@@ -353,6 +358,42 @@ begin
   if mine is not null and g.draw_offer is not null and g.draw_offer <> mine then
     update games set draw_offer = null where id = g.id returning * into g;
   end if;
+  return g;
+end $$;
+
+-- Reprise d'un coup : un joueur la demande, l'adversaire accepte ou refuse.
+-- Si l'adversaire a déjà répondu, on retire deux demi-coups (le coup du demandeur et la réponse).
+create or replace function public.offer_takeback(p_id uuid)
+returns public.games language plpgsql security definer set search_path = public as $$
+declare me uuid := auth.uid(); g games; mine text;
+begin
+  select * into g from games where id = p_id for update;
+  if not found or g.status <> 'active' then raise exception 'Action impossible'; end if;
+  mine := case when g.white = me then 'w' when g.black = me then 'b' end;
+  if mine is null then raise exception 'Action impossible'; end if;
+  if cardinality(g.moves) < (case when mine = 'w' then 1 else 2 end) then raise exception 'Aucun coup à reprendre'; end if;
+  update games set takeback_offer = mine where id = g.id returning * into g;
+  return g;
+end $$;
+
+create or replace function public.answer_takeback(p_id uuid, p_accept boolean, p_ply int default null, p_fen text default null)
+returns public.games language plpgsql security definer set search_path = public as $$
+declare me uuid := auth.uid(); g games; mine text; n int; tomove text;
+begin
+  select * into g from games where id = p_id for update;
+  if not found or g.status <> 'active' then raise exception 'Action impossible'; end if;
+  mine := case when g.white = me then 'w' when g.black = me then 'b' end;
+  if mine is null or g.takeback_offer is null or g.takeback_offer = mine then raise exception 'Aucune demande en attente'; end if;
+  if not p_accept then
+    update games set takeback_offer = null where id = g.id returning * into g;
+    return g;
+  end if;
+  tomove := case when cardinality(g.moves) % 2 = 0 then 'w' else 'b' end;
+  n := case when tomove = g.takeback_offer then 2 else 1 end;
+  if p_ply is distinct from cardinality(g.moves) - n or p_fen is null then raise exception 'Position désynchronisée'; end if;
+  update games set moves = moves[1:cardinality(moves) - n], fen = p_fen, last_move_at = now(),
+         takeback_offer = null, draw_offer = null, takebacks = takebacks + 1
+   where id = g.id returning * into g;
   return g;
 end $$;
 
