@@ -1,5 +1,5 @@
-import { configured, sb, session, onlineIds, onPresence, offlineNote } from "../supa.js?v=20261221155124";
-import { avatar, esc, timeAgo } from "../ui.js?v=20261221155124";
+import { configured, sb, session, onlineIds, onPresence, offlineNote } from "../supa.js?v=20261221155513";
+import { avatar, esc, timeAgo } from "../ui.js?v=20261221155513";
 
 const SORTS = [
   ["rating", "Elo"], ["games", "Parties jouées"], ["winrate", "% de victoires"],

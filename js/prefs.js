@@ -1,4 +1,4 @@
-import { pieceCss, PIECE_SETS, DEFAULT_SET } from "./pieces.js?v=20261221155124";
+import { pieceCss, PIECE_SETS, DEFAULT_SET } from "./pieces.js?v=20261221155513";
 
 /* Plateaux : couleur claire, couleur foncée, motif éventuel des cases foncées */
 export const BOARDS = {
@@ -53,7 +53,8 @@ export function setPrefs(patch, { save = true, sync = true } = {}) {
 export function boardSvg(light, dark, pattern) {
   let defs = "", fill = dark;
   if (pattern === "hatch") {
-    defs = `<defs><pattern id="h" width=".16" height=".16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width=".16" height=".16" fill="${light}"/><rect width=".07" height=".16" fill="${dark}"/></pattern></defs>`;
+    // hachures fines façon diagramme imprimé : ~12 traits par case, traits fins inclinés « / »
+    defs = `<defs><pattern id="h" width=".06" height=".06" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width=".06" height=".06" fill="${light}"/><rect width=".02" height=".06" fill="${dark}" shape-rendering="geometricPrecision"/></pattern></defs>`;
     fill = "url(#h)";
   }
   let sq = "";

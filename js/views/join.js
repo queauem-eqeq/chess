@@ -1,5 +1,5 @@
-import { configured, session, rpc } from "../supa.js?v=20261221155124";
-import { esc, go } from "../ui.js?v=20261221155124";
+import { configured, session, rpc } from "../supa.js?v=20261221155513";
+import { esc, go } from "../ui.js?v=20261221155513";
 
 export async function render(root, { code }) {
   if (!configured) {
