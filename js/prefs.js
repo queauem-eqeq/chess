@@ -1,4 +1,4 @@
-import { pieceCss, PIECE_SETS, DEFAULT_SET } from "./pieces.js?v=20261221192025";
+import { pieceCss, PIECE_SETS, DEFAULT_SET } from "./pieces.js?v=20261221202937";
 
 /* Plateaux : couleur claire, couleur foncée, motif éventuel des cases foncées.
    « classique » = couleurs reconnues (sites de référence, plateaux de club) ; « affiche » = style du site. */

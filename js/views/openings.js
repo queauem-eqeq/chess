@@ -1,9 +1,9 @@
 import { Chess } from "chess.js";
-import { GameUI } from "../game-ui.js?v=20261221192025";
-import { esc, go, avatar } from "../ui.js?v=20261221192025";
-import { session } from "../supa.js?v=20261221192025";
-import { play } from "../sound.js?v=20261221192025";
-import { loadOpenings, sanList, POPULAR, familyOf } from "../training-data.js?v=20261221192025";
+import { GameUI } from "../game-ui.js?v=20261221202937";
+import { esc, go, avatar } from "../ui.js?v=20261221202937";
+import { session } from "../supa.js?v=20261221202937";
+import { play } from "../sound.js?v=20261221202937";
+import { loadOpenings, sanList, POPULAR, familyOf } from "../training-data.js?v=20261221202937";
 
 const DATA_URL = new URL("../../data/ouvertures.tsv", import.meta.url).href;
 

@@ -1,7 +1,7 @@
-import { GameUI } from "../game-ui.js?v=20261221192025";
-import { configured, sb, session, rpc, getProfiles, profileCache, serverNow, syncTime, loadMyProfile, onAuth, offlineNote } from "../supa.js?v=20261221192025";
-import { avatar, aiAvatar, esc, tcLabel, speed, resultText, toast, copyText, go, confirmBox } from "../ui.js?v=20261221192025";
-import { play } from "../sound.js?v=20261221192025";
+import { GameUI } from "../game-ui.js?v=20261221202937";
+import { configured, sb, session, rpc, getProfiles, profileCache, serverNow, syncTime, loadMyProfile, onAuth, offlineNote } from "../supa.js?v=20261221202937";
+import { avatar, aiAvatar, esc, tcLabel, speed, resultText, toast, copyText, go, confirmBox } from "../ui.js?v=20261221202937";
+import { play } from "../sound.js?v=20261221202937";
 
 const LEVELS = { 1: "Débutant", 2: "Intermédiaire", 3: "Confirmé", 4: "Expert" };
 
@@ -61,7 +61,7 @@ export async function render(root, { id }) {
     } else ui.setClock(null);
 
     if (row.status === "finished" || row.status === "aborted") ui.setResult(row.status === "aborted" ? "—" : row.result.replace("1/2-1/2", "½-½"));
-    if (prevStatus === "waiting" && row.status === "active") { play("start"); if (document.hidden) document.title = "▶ Partie commencée — WhiteKnight"; }
+    if (prevStatus === "waiting" && row.status === "active") { play("start"); if (document.hidden) document.title = "▶ Partie commencée — Red Knight"; }
     if (prevStatus === "active" && (row.status === "finished" || row.status === "aborted")) { play("end"); if (myColor) loadMyProfile(); }
     if (row.rematch_id && (!rematch || rematch.id !== row.rematch_id)) {
       const { data } = await sb.from("games").select("*").eq("id", row.rematch_id).maybeSingle();
@@ -220,7 +220,7 @@ export async function render(root, { id }) {
     if (el) el.textContent = Math.max(0, left);
     if (left <= -1 && !claimT) claim();
   }, 500);
-  const onVis = () => { if (!document.hidden) { document.title = "WhiteKnight — échecs en ligne"; load(); } };
+  const onVis = () => { if (!document.hidden) { document.title = "Red Knight — échecs en ligne"; load(); } };
   document.addEventListener("visibilitychange", onVis);
   const offAuth = onAuth(() => g && apply(g, true));
 

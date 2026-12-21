@@ -75,7 +75,7 @@ a.label.link:hover { color: var(--text); }
   border-bottom: 1px solid var(--line);
 }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.brand-mark { display: block; width: 30px; height: 30px; flex: none; }
+.brand-mark { display: block; width: 27px; height: 30px; flex: none; }
 .brand-name { font: var(--display-w) 24px/1 var(--display); text-transform: uppercase; letter-spacing: .01em; }
 .topnav { display: flex; gap: 22px; }
 .topnav a { font: 500 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; color: var(--muted); padding: 6px 0; border-bottom: 2px solid transparent; }
@@ -192,8 +192,8 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 .hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: end; border-bottom: 1px solid var(--line2); padding-bottom: 28px; margin-bottom: 28px; }
 .hero .display { font-size: clamp(64px, 12vw, 150px); }
 .hero-lines { color: var(--muted); font-size: 13px; letter-spacing: .02em; margin: 0; }
-.hero-art { display: flex; justify-content: flex-end; align-items: flex-end; margin-bottom: -29px; }
-.hero-art img { display: block; height: 380px; width: auto; }
+.hero-art { display: flex; justify-content: flex-end; align-items: flex-end; }
+.hero-art img { display: block; height: 340px; width: auto; }
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; }
   .hero-art { order: -1; justify-content: center; margin-bottom: 0; }
@@ -490,7 +490,7 @@ input[type=color]::-webkit-color-swatch { border: 0; }
 .logged-out .topnav, .logged-out .topright a[href="#/reglages"], .logged-out #userSlot { display: none; }
 .auth-intro { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
 .auth-art { display: flex; align-items: flex-start; padding: 24px; position: relative; }
-.auth-art img { position: absolute; right: 6%; bottom: 0; height: 86%; width: auto; max-width: 88%; object-fit: contain; object-position: right bottom; }
+.auth-art img { position: absolute; right: 8%; bottom: 7%; height: 72%; width: auto; max-width: 88%; object-fit: contain; object-position: right bottom; }
 .auth-art .auth-art-title { position: relative; font: var(--display-w) clamp(34px, 4vw, 52px)/.9 var(--display); text-transform: uppercase; }
 @media (max-width: 760px) { .auth-art .auth-art-title { display: none; } .auth-art img { right: 0; left: 0; margin: 0 auto; height: 92%; object-position: center bottom; } }
 

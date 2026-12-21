@@ -1,5 +1,5 @@
-import { configured, session, sb, rpc, getProfiles, onAuth, offlineNote } from "../supa.js?v=20261221192025";
-import { esc, avatar, tcLabel, speed, modal, toast, go, MINUTES, INCREMENTS, QUICK, $, timeAgo } from "../ui.js?v=20261221192025";
+import { configured, session, sb, rpc, getProfiles, onAuth, offlineNote } from "../supa.js?v=20261221202937";
+import { esc, avatar, tcLabel, speed, modal, toast, go, MINUTES, INCREMENTS, QUICK, $, timeAgo } from "../ui.js?v=20261221202937";
 
 const LEVELS = { 1: "Débutant", 2: "Intermédiaire", 3: "Confirmé", 4: "Expert" };
 
@@ -12,7 +12,7 @@ export async function render(root) {
         <h1 class="display">Jouer</h1>
         <p class="hero-lines mono">Réfléchir. Calculer. Gagner.<br>Partie rapide, défi entre amis ou contre l'ordinateur.</p>
       </div>
-      <div class="hero-art"><img src="img/destrier.svg" alt="" width="380" height="525"></div>
+      <div class="hero-art"><img src="img/red-knight.svg" alt="" width="345" height="380"></div>
     </section>
 
     <div class="home-grid">
